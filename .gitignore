@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Environment & Secrets
+.env
+.env.local
+
+# Runtime Data & Databases (never commit private docs, vectors, or runtime DBs)
+data/uploads/*
+!data/uploads/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/chroma_db/*
+!data/chroma_db/.gitkeep
+data/reports/*
+!data/reports/.gitkeep
+data/evaluation/*
+!data/evaluation/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & PIDs
+*.log
+.pids/
+logs/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

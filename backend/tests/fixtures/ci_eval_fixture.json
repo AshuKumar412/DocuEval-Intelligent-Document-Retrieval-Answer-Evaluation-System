@@ -1,0 +1,33 @@
+{
+  "documents": [
+    {
+      "filename": "hr_policy_fixture.txt",
+      "content": "Parental Leave Policy: Full-time employees are eligible for 16 weeks of paid parental leave within 12 months of birth or adoption. Annual Paid Time Off: Employees receive 20 days of paid annual leave per calendar year."
+    },
+    {
+      "filename": "security_fixture.txt",
+      "content": "Access Control Standard: Multi-factor authentication (MFA) is mandatory for all cloud consoles, source code repositories, and corporate VPN connections. Passwords must be rotated every 90 days for service accounts."
+    },
+    {
+      "filename": "expense_fixture.txt",
+      "content": "Travel Expense Policy: Reimbursement requests must be submitted within 30 days of trip completion with itemized receipts. The daily meal allowance is 75 USD."
+    }
+  ],
+  "questions": [
+    {
+      "question": "How many weeks of paid parental leave are employees eligible for?",
+      "expected_answer": "16 weeks of paid parental leave",
+      "expected_source": "hr_policy_fixture.txt"
+    },
+    {
+      "question": "Is multi-factor authentication mandatory for corporate VPN?",
+      "expected_answer": "Yes, MFA is mandatory for all cloud consoles, repositories, and corporate VPN connections.",
+      "expected_source": "security_fixture.txt"
+    },
+    {
+      "question": "Within how many days must travel expense reimbursement requests be submitted?",
+      "expected_answer": "Within 30 days of trip completion",
+      "expected_source": "expense_fixture.txt"
+    }
+  ]
+}
