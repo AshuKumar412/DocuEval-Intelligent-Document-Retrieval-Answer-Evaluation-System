@@ -22,12 +22,12 @@ import { useAuth } from '../context/AuthContext';
 
 const navItems = [
   { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/documents', label: 'Documents', icon: FileText },
+  { to: '/documents', label: 'My Documents', icon: FileText },
   { to: '/assistant', label: 'AI Assistant', icon: MessageSquare },
   { to: '/retrieval', label: 'Retrieval Playground', icon: SearchCode },
   { to: '/evaluation', label: 'Evaluation Center', icon: CheckCircle2 },
   { to: '/benchmark', label: 'Benchmark Lab', icon: BarChart3 },
-  { to: '/datasets', label: 'Evaluation Dataset', icon: Database },
+  { to: '/datasets', label: 'Dataset Manager', icon: Database },
   { to: '/monitor', label: 'System Monitor', icon: Activity },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
@@ -122,7 +122,7 @@ export default function AppLayout() {
             </div>
           )}
           <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-400">Local RAG • Zero Paid API</span>
+            <span className="text-xs text-slate-400">Appearance</span>
             <button
               type="button"
               onClick={toggleTheme}

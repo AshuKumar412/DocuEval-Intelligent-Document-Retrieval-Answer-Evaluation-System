@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { formatUserError } from '../utils/errors';
 
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
@@ -29,11 +30,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       inMemoryToken = null;
     }
-    const message =
-      error.response?.data?.detail ||
-      error.message ||
-      'Unable to reach the DocuEval backend server.';
-    return Promise.reject(new Error(message));
+    return Promise.reject(new Error(formatUserError(error)));
   }
 );
 

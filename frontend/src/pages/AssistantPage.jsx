@@ -10,13 +10,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { chatService, documentService, healthService } from '../services/api';
-
-const STRATEGIES = [
-  { value: 'simple', label: 'Simple Chunking + Vector' },
-  { value: 'semantic', label: 'Semantic Chunking + Vector' },
-  { value: 'hybrid', label: 'Hybrid (Vector + BM25 + RRF)' },
-  { value: 'hybrid_rerank', label: 'Hybrid + Cross-Encoder Rerank' },
-];
+import { SEARCH_MODES, formatSearchMode } from '../utils/labels';
 
 export default function AssistantPage() {
   const [sessions, setSessions] = useState([]);
@@ -28,7 +22,7 @@ export default function AssistantPage() {
   const [topK, setTopK] = useState(5);
   const [question, setQuestion] = useState('');
   const [asking, setAsking] = useState(false);
-  const [ollamaStatus, setOllamaStatus] = useState(null);
+  const [aiAvailable, setAiAvailable] = useState(true);
 
   const loadSidebarData = async () => {
     try {
@@ -40,7 +34,7 @@ export default function AssistantPage() {
       setSessions(hist || []);
       setDocuments(docs.documents || []);
       if (deps?.dependencies?.ollama) {
-        setOllamaStatus(deps.dependencies.ollama);
+        setAiAvailable(deps.dependencies.ollama.status === 'healthy');
       }
     } catch (err) {
       toast.error(err.message);
@@ -145,15 +139,15 @@ export default function AssistantPage() {
         </button>
 
         <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="text-xs font-semibold uppercase text-slate-500">Retrieval Settings</div>
+          <div className="text-xs font-semibold uppercase text-slate-500">Search Preferences</div>
           <div>
-            <label className="text-xs text-slate-500 block mb-1">Strategy</label>
+            <label className="text-xs text-slate-500 block mb-1">Search Mode</label>
             <select
               value={strategy}
               onChange={(e) => setStrategy(e.target.value)}
               className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
             >
-              {STRATEGIES.map((s) => (
+              {SEARCH_MODES.map((s) => (
                 <option key={s.value} value={s.value}>
                   {s.label}
                 </option>
@@ -161,7 +155,7 @@ export default function AssistantPage() {
             </select>
           </div>
           <div>
-            <label className="text-xs text-slate-500 block mb-1">Top-K Chunks ({topK})</label>
+            <label className="text-xs text-slate-500 block mb-1">Sources to Review ({topK})</label>
             <input
               type="range"
               min="1"
@@ -219,11 +213,11 @@ export default function AssistantPage() {
 
       {/* Main Chat Panel */}
       <div className="lg:col-span-3 flex flex-col rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
-        {ollamaStatus && ollamaStatus.status !== 'healthy' && (
+        {!aiAvailable && (
           <div className="px-4 py-2.5 bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>
-              <strong>Ollama Notice:</strong> {ollamaStatus.message}
+              <strong>AI Assistant Notice:</strong> The AI assistant is temporarily unavailable. Please try again shortly.
             </span>
           </div>
         )}
@@ -267,7 +261,7 @@ export default function AssistantPage() {
                           </span>
                         )}
                         {m.retrieval_strategy && (
-                          <span className="text-slate-400">· {m.retrieval_strategy}</span>
+                          <span className="text-slate-400">· {formatSearchMode(m.retrieval_strategy)}</span>
                         )}
                         {m.latency_ms && (
                           <span className="text-slate-400">· {m.latency_ms} ms</span>

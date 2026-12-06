@@ -16,14 +16,14 @@ vi.mock('./services/api', async (importOriginal) => {
   };
 });
 
-describe('DocuEval App Authentication & Navigation', () => {
+describe('DocuEval App Authentication & User-Focused UI', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     window.history.pushState({}, '', '/');
   });
 
   it('redirects unauthenticated users to LoginPage and navigates to RegisterPage', async () => {
-    authService.me.mockRejectedValueOnce(new Error('Authentication required.'));
+    authService.me.mockRejectedValueOnce(new Error('Your session has expired. Please sign in again.'));
     render(<App />);
 
     await waitFor(() => {
@@ -36,7 +36,7 @@ describe('DocuEval App Authentication & Navigation', () => {
   });
 
   it('validates password mismatch on RegisterPage', async () => {
-    authService.me.mockRejectedValueOnce(new Error('Authentication required.'));
+    authService.me.mockRejectedValueOnce(new Error('Your session has expired. Please sign in again.'));
     window.history.pushState({}, '', '/register');
     render(<App />);
 
@@ -55,7 +55,7 @@ describe('DocuEval App Authentication & Navigation', () => {
     );
   });
 
-  it('renders protected dashboard and navigates when authenticated', async () => {
+  it('renders protected SaaS pages without developer jargon', async () => {
     authService.me.mockResolvedValueOnce({
       id: 'u1',
       full_name: 'Jane Doe',
@@ -65,19 +65,29 @@ describe('DocuEval App Authentication & Navigation', () => {
     render(<App />);
 
     await waitFor(() => {
-      expect(screen.getByText('System Overview')).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Overview' })).toBeInTheDocument();
     });
 
     expect(screen.getByText('Jane Doe')).toBeInTheDocument();
     expect(screen.getByLabelText('Log out')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText('Documents'));
-    expect(screen.getByText('Document Management')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('My Documents'));
+    expect(screen.getByRole('heading', { name: 'My Documents' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByText('AI Assistant'));
     expect(screen.getByText('Evidence-Grounded AI Assistant')).toBeInTheDocument();
 
+    fireEvent.click(screen.getByText('Retrieval Playground'));
+    expect(screen.getByText('Run Search')).toBeInTheDocument();
+
     fireEvent.click(screen.getByText('Evaluation Center'));
     expect(screen.getByText('No evaluation results available.')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('System Monitor'));
+    expect(screen.getByText('Workspace Storage Usage')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('Settings'));
+    expect(screen.getByText('Account Information')).toBeInTheDocument();
+    expect(screen.getByText('Document & Search Preferences')).toBeInTheDocument();
   });
 });

@@ -8,6 +8,7 @@ DocuEval is a zero-paid-API, locally running enterprise document intelligence an
 
 ## Key Features
 
+- **User-Focused SaaS Frontend**: Clean end-user UI across all 9 pages (`Overview`, `My Documents`, `AI Assistant`, `Retrieval Playground`, `Evaluation Center`, `Benchmark Lab`, `Dataset Manager`, `System Monitor`, `Settings`) with centralized friendly error handling and zero exposed backend/infrastructure details.
 - **Authentication & User Isolation**: Email/password registration and login (`bcrypt` + signed JWT HttpOnly cookies), protected routes, and user-scoped documents, chats, evaluations, and ChromaDB retrieval.
 - **Document Ingestion Pipeline**: Drag-and-drop multi-file upload (PDF, DOCX, TXT), SHA-256 duplicate detection, page-level metadata preservation, scanned PDF detection, and background processing.
 - **Dual Chunking Engine**: Fixed-size overlapping chunking (`simple`) and embedding-based boundary chunking (`semantic`).

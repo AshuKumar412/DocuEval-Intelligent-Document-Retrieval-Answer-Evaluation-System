@@ -2,15 +2,9 @@ import { useEffect, useState } from 'react';
 import { Play, Download, CheckCircle, XCircle, RefreshCw } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { evaluationService, reportService } from '../services/api';
+import { SEARCH_MODES, formatSearchMode } from '../utils/labels';
 import MetricCard from '../components/MetricCard';
 import StatusBadge from '../components/StatusBadge';
-
-const STRATEGIES = [
-  { value: 'simple', label: 'Simple Chunking' },
-  { value: 'semantic', label: 'Semantic Chunking' },
-  { value: 'hybrid', label: 'Hybrid Search' },
-  { value: 'hybrid_rerank', label: 'Hybrid + Reranking' },
-];
 
 export default function EvaluationCenterPage() {
   const [datasets, setDatasets] = useState([]);
@@ -128,7 +122,7 @@ export default function EvaluationCenterPage() {
             onChange={(e) => setStrategy(e.target.value)}
             className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
           >
-            {STRATEGIES.map((s) => (
+            {SEARCH_MODES.map((s) => (
               <option key={s.value} value={s.value}>
                 {s.label}
               </option>
@@ -177,7 +171,7 @@ export default function EvaluationCenterPage() {
             <div className="flex items-center gap-3">
               <StatusBadge status={activeRun.status} />
               <span className="text-sm font-medium">
-                Strategy: {activeRun.retrieval_strategy} · {activeRun.passed_questions}/
+                Mode: {formatSearchMode(activeRun.retrieval_strategy)} · {activeRun.passed_questions}/
                 {activeRun.total_questions} passed
               </span>
               {activeRun.regression_passed !== null && (
@@ -296,7 +290,7 @@ export default function EvaluationCenterPage() {
                   }`}
                 >
                   <span>
-                    {r.retrieval_strategy} · R@5: {r.recall_at_5 ?? '—'} · MRR: {r.mrr ?? '—'}
+                    {formatSearchMode(r.retrieval_strategy)} · R@5: {r.recall_at_5 ?? '—'} · MRR: {r.mrr ?? '—'}
                   </span>
                   <span className="text-slate-400">{new Date(r.created_at).toLocaleString()}</span>
                 </button>

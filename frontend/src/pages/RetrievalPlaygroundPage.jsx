@@ -2,13 +2,7 @@ import { useState } from 'react';
 import { Search, Layers, Clock } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { retrievalService } from '../services/api';
-
-const STRATEGIES = [
-  { value: 'simple', label: 'Simple Chunking + Vector' },
-  { value: 'semantic', label: 'Semantic Chunking + Vector' },
-  { value: 'hybrid', label: 'Hybrid (Vector + BM25 + RRF)' },
-  { value: 'hybrid_rerank', label: 'Hybrid + Cross-Encoder Rerank' },
-];
+import { SEARCH_MODES, formatSearchMode } from '../utils/labels';
 
 export default function RetrievalPlaygroundPage() {
   const [query, setQuery] = useState('');
@@ -52,7 +46,7 @@ export default function RetrievalPlaygroundPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Retrieval Playground</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Inspect raw retrieved chunks and genuine vector, BM25, RRF, and Cross-Encoder scores without LLM generation.
+          Test how DocuEval searches your documents and compare search modes side by side.
         </p>
       </div>
 
@@ -65,7 +59,7 @@ export default function RetrievalPlaygroundPage() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Enter a test retrieval query..."
+            placeholder="Enter a search query..."
             className="flex-1 min-w-[260px] px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
           />
           {!compareMode && (
@@ -74,7 +68,7 @@ export default function RetrievalPlaygroundPage() {
               onChange={(e) => setStrategy(e.target.value)}
               className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
             >
-              {STRATEGIES.map((s) => (
+              {SEARCH_MODES.map((s) => (
                 <option key={s.value} value={s.value}>
                   {s.label}
                 </option>
@@ -88,14 +82,14 @@ export default function RetrievalPlaygroundPage() {
             value={topK}
             onChange={(e) => setTopK(e.target.value)}
             className="w-20 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
-            title="Top-K"
+            title="Number of passages"
           />
           <button
             type="submit"
             disabled={loading || !query.trim()}
             className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50"
           >
-            <Search className="h-4 w-4" /> {loading ? 'Searching...' : 'Run Retrieval'}
+            <Search className="h-4 w-4" /> {loading ? 'Searching...' : 'Run Search'}
           </button>
         </div>
 
@@ -105,7 +99,7 @@ export default function RetrievalPlaygroundPage() {
             checked={compareMode}
             onChange={(e) => setCompareMode(e.target.checked)}
           />
-          <span>Compare all four retrieval strategies side by side</span>
+          <span>Compare all four search modes side by side</span>
         </label>
       </form>
 
@@ -113,14 +107,13 @@ export default function RetrievalPlaygroundPage() {
         <div className="space-y-3">
           <div className="flex items-center gap-4 text-xs text-slate-500">
             <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5" /> Total: {singleResult.latency_ms} ms
+              <Clock className="h-3.5 w-3.5" /> Search time: {singleResult.latency_ms} ms
             </span>
-            <span>Embedding: {singleResult.embedding_latency_ms} ms</span>
-            <span>Rerank: {singleResult.rerank_latency_ms} ms</span>
+            <span>Mode: {formatSearchMode(singleResult.strategy)}</span>
           </div>
           {singleResult.results.length === 0 ? (
             <div className="p-8 text-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm text-slate-500">
-              No chunks retrieved. Upload and process documents first.
+              No matching passages found. Upload and process documents in My Documents first.
             </div>
           ) : (
             singleResult.results.map((c) => (
@@ -131,13 +124,10 @@ export default function RetrievalPlaygroundPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="font-semibold text-indigo-600 dark:text-indigo-400">
                     Rank #{c.final_rank} · {c.document_name} (
-                    {c.page_number ? `Page ${c.page_number}` : 'Page N/A'})
+                    {c.page_number ? `Page ${c.page_number}` : 'Document level'})
                   </div>
-                  <div className="flex flex-wrap gap-2 text-slate-500">
-                    {c.vector_score !== null && <span>Vec: {c.vector_score.toFixed(4)}</span>}
-                    {c.bm25_score !== null && <span>BM25: {c.bm25_score.toFixed(4)}</span>}
-                    {c.rrf_score !== null && <span>RRF: {c.rrf_score.toFixed(4)}</span>}
-                    {c.rerank_score !== null && <span>Rerank: {c.rerank_score.toFixed(4)}</span>}
+                  <div className="text-slate-500">
+                    Relevance Score: {c.final_score.toFixed(3)}
                   </div>
                 </div>
                 <p className="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-wrap">
@@ -158,7 +148,7 @@ export default function RetrievalPlaygroundPage() {
             >
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
                 <span className="font-semibold text-sm inline-flex items-center gap-1.5">
-                  <Layers className="h-4 w-4 text-indigo-500" /> {strat}
+                  <Layers className="h-4 w-4 text-indigo-500" /> {formatSearchMode(strat)}
                 </span>
                 <span className="text-xs text-slate-500">{out.latency_ms} ms</span>
               </div>
@@ -174,7 +164,7 @@ export default function RetrievalPlaygroundPage() {
                       <span>
                         #{c.final_rank} · {c.document_name}
                       </span>
-                      <span className="text-indigo-600">{c.final_score.toFixed(4)}</span>
+                      <span className="text-indigo-600">{c.final_score.toFixed(3)}</span>
                     </div>
                     <p className="text-slate-600 dark:text-slate-300 line-clamp-3">{c.text}</p>
                   </div>

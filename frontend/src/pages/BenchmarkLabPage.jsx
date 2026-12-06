@@ -12,6 +12,7 @@ import {
   Legend,
 } from 'recharts';
 import { benchmarkService, evaluationService, reportService } from '../services/api';
+import { formatSearchMode } from '../utils/labels';
 
 export default function BenchmarkLabPage() {
   const [datasets, setDatasets] = useState([]);
@@ -134,7 +135,7 @@ export default function BenchmarkLabPage() {
                   key={metric}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-medium"
                 >
-                  <Award className="h-3.5 w-3.5" /> Best {metric}: <strong>{winner}</strong>
+                  <Award className="h-3.5 w-3.5" /> Best {metric}: <strong>{formatSearchMode(winner)}</strong>
                 </span>
               ))}
             </div>
@@ -207,7 +208,7 @@ export default function BenchmarkLabPage() {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {benchmark.results.map((r) => (
                   <tr key={r.id}>
-                    <td className="px-4 py-3 font-semibold">{r.strategy}</td>
+                    <td className="px-4 py-3 font-semibold">{formatSearchMode(r.strategy)}</td>
                     <td className="px-4 py-3">{r.recall_at_1 ?? '—'}</td>
                     <td className="px-4 py-3">{r.recall_at_3 ?? '—'}</td>
                     <td className="px-4 py-3">{r.recall_at_5 ?? '—'}</td>

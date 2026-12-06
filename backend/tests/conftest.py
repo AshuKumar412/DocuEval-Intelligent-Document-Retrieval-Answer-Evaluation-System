@@ -1,4 +1,4 @@
-"""Shared Pytest fixtures using temporary SQLite and ChromaDB."""
+"""Shared Pytest fixtures using isolated temporary SQLite and ChromaDB."""
 
 import os
 import tempfile
@@ -7,8 +7,23 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import sessionmaker
 
-# Ensure mock embeddings can be toggled in unit tests without requiring GPU/network
+# Isolate all storage paths and force deterministic mock embeddings for unit/CI tests
+_TEST_ROOT = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+_TEST_ROOT_PATH = Path(_TEST_ROOT.name)
+for _sub in ("uploads", "processed", "chroma_db", "reports", "evaluation"):
+    (_TEST_ROOT_PATH / _sub).mkdir(parents=True, exist_ok=True)
+
 os.environ.setdefault("USE_MOCK_EMBEDDINGS", "true")
+os.environ["DATA_DIR"] = str(_TEST_ROOT_PATH)
+os.environ["UPLOAD_DIR"] = str(_TEST_ROOT_PATH / "uploads")
+os.environ["PROCESSED_DIR"] = str(_TEST_ROOT_PATH / "processed")
+os.environ["CHROMA_DB_DIR"] = str(_TEST_ROOT_PATH / "chroma_db")
+os.environ["REPORTS_DIR"] = str(_TEST_ROOT_PATH / "reports")
+os.environ["EVALUATION_DIR"] = str(_TEST_ROOT_PATH / "evaluation")
+os.environ["SQLITE_DB_PATH"] = str(_TEST_ROOT_PATH / "test_app.db")
+
+from app.core.config import get_settings  # noqa: E402
+get_settings.cache_clear()
 
 from app.database.session import Base, get_db, get_engine  # noqa: E402
 from app.main import create_app  # noqa: E402

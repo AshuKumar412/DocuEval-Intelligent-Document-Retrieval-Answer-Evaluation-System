@@ -39,7 +39,6 @@ export default function DocumentsPage() {
   const [dragActive, setDragActive] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(null);
   const [previewDoc, setPreviewDoc] = useState(null);
-  const [previewStrategy, setPreviewStrategy] = useState('simple');
   const [errorDetailDoc, setErrorDetailDoc] = useState(null);
   const fileInputRef = useRef(null);
 
@@ -114,10 +113,9 @@ export default function DocumentsPage() {
     }
   };
 
-  const openPreview = async (doc, strategy = 'simple') => {
+  const openPreview = async (doc) => {
     try {
-      setPreviewStrategy(strategy);
-      const data = await documentService.preview(doc.id, strategy);
+      const data = await documentService.preview(doc.id, 'simple');
       setPreviewDoc(data);
     } catch (err) {
       toast.error(err.message);
@@ -128,9 +126,9 @@ export default function DocumentsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Document Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight">My Documents</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Upload PDF, DOCX, and TXT files for extraction, dual chunking, and vector indexing.
+            Upload PDF, DOCX, and TXT files to search and ask questions.
           </p>
         </div>
         <button
@@ -174,7 +172,7 @@ export default function DocumentsPage() {
           Drag & drop documents here, or <span className="text-indigo-600">browse files</span>
         </p>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          Supports PDF, DOCX, and TXT (SHA-256 duplicate detection enabled)
+          Supports PDF, DOCX, and TXT (duplicate files are automatically detected)
         </p>
         {uploadProgress !== null && (
           <div className="mt-4 max-w-xs mx-auto">
@@ -240,7 +238,7 @@ export default function DocumentsPage() {
                 <th className="px-4 py-3">Type</th>
                 <th className="px-4 py-3">Size</th>
                 <th className="px-4 py-3">Pages</th>
-                <th className="px-4 py-3">Chunks</th>
+                <th className="px-4 py-3">Passages</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Uploaded</th>
                 <th className="px-4 py-3 text-right">Actions</th>
@@ -253,12 +251,7 @@ export default function DocumentsPage() {
                   <td className="px-4 py-3 uppercase text-xs">{doc.file_type}</td>
                   <td className="px-4 py-3">{formatBytes(doc.file_size)}</td>
                   <td className="px-4 py-3">{doc.page_count ?? 'N/A'}</td>
-                  <td className="px-4 py-3">
-                    {doc.chunk_count}{' '}
-                    <span className="text-xs text-slate-400">
-                      ({doc.simple_chunk_count}S / {doc.semantic_chunk_count}M)
-                    </span>
-                  </td>
+                  <td className="px-4 py-3">{doc.simple_chunk_count || doc.chunk_count}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1.5">
                       <StatusBadge status={doc.status} />
@@ -283,7 +276,7 @@ export default function DocumentsPage() {
                         type="button"
                         onClick={() => openPreview(doc)}
                         className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
-                        title="Preview chunks"
+                        title="Preview document"
                       >
                         <Eye className="h-4 w-4" />
                       </button>
@@ -299,7 +292,7 @@ export default function DocumentsPage() {
                         type="button"
                         onClick={() => handleDelete(doc)}
                         className="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600"
-                        title="Delete document and vectors"
+                        title="Delete document"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -320,44 +313,21 @@ export default function DocumentsPage() {
               <div>
                 <h3 className="font-semibold text-base">{previewDoc.filename}</h3>
                 <p className="text-xs text-slate-500">
-                  {previewDoc.total_chunks} chunks ({previewStrategy})
+                  {previewDoc.total_chunks} passages
                 </p>
               </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => openPreview({ id: previewDoc.id }, 'simple')}
-                  className={`px-2.5 py-1 rounded text-xs font-medium ${
-                    previewStrategy === 'simple'
-                      ? 'bg-indigo-600 text-white'
-                      : 'bg-slate-100 dark:bg-slate-800'
-                  }`}
-                >
-                  Simple
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openPreview({ id: previewDoc.id }, 'semantic')}
-                  className={`px-2.5 py-1 rounded text-xs font-medium ${
-                    previewStrategy === 'semantic'
-                      ? 'bg-indigo-600 text-white'
-                      : 'bg-slate-100 dark:bg-slate-800'
-                  }`}
-                >
-                  Semantic
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPreviewDoc(null)}
-                  className="p-1 text-slate-400 hover:text-slate-600"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewDoc(null)}
+                className="p-1 text-slate-400 hover:text-slate-600"
+                aria-label="Close preview"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </div>
             <div className="p-4 overflow-y-auto space-y-3">
               {previewDoc.chunks.length === 0 ? (
-                <p className="text-sm text-slate-500">No chunks available for this strategy.</p>
+                <p className="text-sm text-slate-500">No readable passages available.</p>
               ) : (
                 previewDoc.chunks.map((c) => (
                   <div
@@ -366,9 +336,8 @@ export default function DocumentsPage() {
                   >
                     <div className="flex items-center justify-between text-xs text-slate-500">
                       <span>
-                        Chunk #{c.chunk_index} · Page: {c.page_range || 'unavailable'}
+                        Passage #{c.chunk_index + 1} · {c.page_number ? `Page ${c.page_number}` : 'Document level'}
                       </span>
-                      <span>{c.char_count} chars</span>
                     </div>
                     <p className="whitespace-pre-wrap text-slate-700 dark:text-slate-200">{c.text}</p>
                   </div>
@@ -384,14 +353,14 @@ export default function DocumentsPage() {
         <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-5 space-y-3 shadow-xl">
             <div className="flex items-center justify-between">
-              <h3 className="font-semibold text-rose-600">Processing Error</h3>
+              <h3 className="font-semibold text-rose-600">Document Processing Issue</h3>
               <button type="button" onClick={() => setErrorDetailDoc(null)}>
                 <X className="h-5 w-5" />
               </button>
             </div>
             <p className="text-sm font-medium">{errorDetailDoc.original_filename}</p>
             <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-xs text-rose-800 dark:text-rose-200">
-              {errorDetailDoc.error_message}
+              We couldn&apos;t process this document. Please check that the file is not corrupted, password-protected, or image-only, and try again.
             </div>
           </div>
         </div>

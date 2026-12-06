@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { RefreshCw, HardDrive } from 'lucide-react';
+import { RefreshCw, HardDrive, ShieldCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { healthService, monitorService } from '../services/api';
 import StatusBadge from '../components/StatusBadge';
@@ -40,6 +40,45 @@ export default function SystemMonitorPage() {
   }, []);
 
   const storage = overview?.storage || {};
+  const d = deps?.dependencies || {};
+
+  const serviceCards = deps
+    ? [
+        {
+          key: 'app',
+          title: 'Application Availability',
+          status: deps.overall_status === 'unavailable' ? 'unavailable' : 'healthy',
+          description: 'DocuEval workspace and web services are operational.',
+        },
+        {
+          key: 'storage',
+          title: 'Document Storage',
+          status: d.sqlite?.status || 'unavailable',
+          description:
+            d.sqlite?.status === 'healthy'
+              ? 'Your documents and evaluation history are accessible.'
+              : 'Document storage is temporarily unavailable.',
+        },
+        {
+          key: 'index',
+          title: 'Search Index Availability',
+          status: d.chromadb?.status || 'unavailable',
+          description:
+            d.chromadb?.status === 'healthy'
+              ? 'Document search and passage matching are ready.'
+              : 'Search index is temporarily unavailable.',
+        },
+        {
+          key: 'ai',
+          title: 'AI Assistant Availability',
+          status: d.ollama?.status || 'unavailable',
+          description:
+            d.ollama?.status === 'healthy'
+              ? 'AI assistant is ready to answer document questions.'
+              : 'AI assistant is temporarily unavailable.',
+        },
+      ]
+    : [];
 
   return (
     <div className="space-y-6">
@@ -47,119 +86,85 @@ export default function SystemMonitorPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">System Monitor</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Dependency health, local storage usage, and recent system events.
+            Application availability, workspace storage, and document index health.
           </p>
         </div>
         <button
           type="button"
           onClick={load}
           disabled={loading}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50"
         >
           <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /> Refresh
         </button>
       </div>
 
-      {deps && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {Object.entries(deps.dependencies).map(([k, dep]) => (
+      {serviceCards.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {serviceCards.map((card) => (
             <div
-              key={k}
-              className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2"
+              key={card.key}
+              className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm"
             >
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-sm">{dep.name}</span>
-                <StatusBadge status={dep.status} />
+                <span className="font-semibold text-sm">{card.title}</span>
+                <StatusBadge status={card.status} />
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{dep.message}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{card.description}</p>
             </div>
           ))}
         </div>
       )}
 
-      <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+      <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
         <h2 className="font-semibold text-sm flex items-center gap-2">
-          <HardDrive className="h-4 w-4 text-indigo-500" /> Local Storage Footprint
+          <HardDrive className="h-4 w-4 text-indigo-500" /> Workspace Storage Usage
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
           <div>
-            <div className="text-xs text-slate-500">Uploaded Docs</div>
+            <div className="text-xs text-slate-500">Uploaded Documents</div>
             <div className="font-semibold mt-0.5">{formatBytes(storage.uploads_bytes)}</div>
           </div>
           <div>
-            <div className="text-xs text-slate-500">ChromaDB Vectors</div>
+            <div className="text-xs text-slate-500">Search Index</div>
             <div className="font-semibold mt-0.5">{formatBytes(storage.chroma_bytes)}</div>
           </div>
           <div>
-            <div className="text-xs text-slate-500">SQLite Metadata</div>
-            <div className="font-semibold mt-0.5">{formatBytes(storage.sqlite_bytes)}</div>
-          </div>
-          <div>
-            <div className="text-xs text-slate-500">Generated Reports</div>
+            <div className="text-xs text-slate-500">Exported Reports</div>
             <div className="font-semibold mt-0.5">{formatBytes(storage.reports_bytes)}</div>
           </div>
         </div>
       </div>
 
       {integrity && (
-        <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+        <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
           <div className="flex items-center justify-between">
-            <h2 className="font-semibold text-sm">SQLite & ChromaDB Storage Integrity</h2>
+            <h2 className="font-semibold text-sm flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-indigo-500" /> Document Index Health
+            </h2>
             <StatusBadge
               status={integrity.healthy ? 'healthy' : 'degraded'}
-              label={integrity.healthy ? 'Consistent' : 'Issues Detected'}
+              label={integrity.healthy ? 'Healthy' : 'Needs Attention'}
             />
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
             <div>
-              <span className="text-slate-500 block">Missing Source Files</span>
+              <span className="text-slate-500 block">Missing Files</span>
               <span className="font-semibold text-sm">{integrity.summary.missing_source_files}</span>
             </div>
             <div>
-              <span className="text-slate-500 block">Incomplete Ingestions</span>
+              <span className="text-slate-500 block">In-Progress Documents</span>
               <span className="font-semibold text-sm">{integrity.summary.incomplete_ingestions}</span>
             </div>
             <div>
-              <span className="text-slate-500 block">Orphaned Chunks</span>
-              <span className="font-semibold text-sm">{integrity.summary.orphaned_chunks}</span>
-            </div>
-            <div>
-              <span className="text-slate-500 block">Missing Vectors</span>
-              <span className="font-semibold text-sm">{integrity.summary.missing_vectors}</span>
+              <span className="text-slate-500 block">Index Sync Issues</span>
+              <span className="font-semibold text-sm">
+                {integrity.summary.orphaned_chunks + integrity.summary.missing_vectors}
+              </span>
             </div>
           </div>
         </div>
       )}
-
-      <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-        <h2 className="font-semibold text-sm">Recent System Events</h2>
-        {overview?.recent_events?.length > 0 ? (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
-            {overview.recent_events.map((e) => (
-              <div key={e.id} className="py-2.5 flex items-start justify-between gap-4">
-                <div>
-                  <span
-                    className={`inline-block px-1.5 py-0.5 rounded font-semibold mr-2 ${
-                      e.level === 'ERROR'
-                        ? 'bg-rose-100 text-rose-800'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    {e.level}
-                  </span>
-                  <span className="font-medium text-indigo-600 mr-2">[{e.component}]</span>
-                  <span>{e.message}</span>
-                </div>
-                <span className="text-slate-400 shrink-0">
-                  {new Date(e.created_at).toLocaleString()}
-                </span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="text-xs text-slate-500">No system events recorded yet.</p>
-        )}
-      </div>
     </div>
   );
 }
