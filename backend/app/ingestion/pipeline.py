@@ -31,8 +31,9 @@ ALLOWED_MIME_PREFIXES = {
 
 
 def sanitize_filename(filename: str) -> str:
-    """Prevent path traversal and strip unsafe characters."""
-    base = Path(filename).name
+    """Prevent path traversal across POSIX/Windows paths and strip unsafe characters."""
+    normalized = filename.replace("\\", "/")
+    base = normalized.rsplit("/", 1)[-1].lstrip(".")
     cleaned = re.sub(r"[^A-Za-z0-9._-]", "_", base)
     return cleaned or "document"
 
