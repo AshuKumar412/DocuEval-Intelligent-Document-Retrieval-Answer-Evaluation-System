@@ -35,6 +35,20 @@ jobs:
           USE_MOCK_EMBEDDINGS: "true"
         run: python -m pytest -v --tb=short --junitxml=pytest-report.xml
 
+      - name: Annotate test failures
+        if: failure()
+        run: |
+          python -c "
+          import xml.etree.ElementTree as ET, pathlib
+          p = pathlib.Path('pytest-report.xml')
+          if p.exists():
+              root = ET.parse(p).getroot()
+              for tc in root.iter('testcase'):
+                  for fail in list(tc.findall('failure')) + list(tc.findall('error')):
+                      msg = (fail.get('message','') + ' | ' + (fail.text or '')).replace('\n', ' ')[:500]
+                      print(f'::error title={tc.attrib.get(\"classname\")}.{tc.attrib.get(\"name\")}::{msg}')
+          "
+
       - name: Run deterministic retrieval regression evaluation
         env:
           USE_MOCK_EMBEDDINGS: "true"
