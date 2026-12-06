@@ -88,6 +88,7 @@ def verify_citations(
 
         is_verified = (
             db_doc is not None
+            and db_doc.status == "COMPLETED"
             and db_chunk is not None
             and db_chunk.document_id == db_doc.id
             and db_chunk.text == chunk.text
@@ -109,3 +110,66 @@ def verify_citations(
         )
 
     return citations
+
+
+@dataclass
+class ClaimSupportItem:
+    statement: str
+    status: str  # supported | partially_supported | unsupported
+    support_score: float
+
+
+def classify_answer_claims(
+    answer_text: str,
+    citations: List[VerifiedCitation],
+) -> List[ClaimSupportItem]:
+    """
+    Classify each sentence in the generated answer as supported, partially_supported,
+    or unsupported based on verified citation source texts.
+    """
+    if not answer_text or not answer_text.strip():
+        return []
+
+    verified_texts = [c.source_text for c in citations if c.verified]
+    sentences = [
+        s.strip()
+        for s in re.split(r"(?<=[.!?])\s+|\n+", answer_text.strip())
+        if len(s.strip()) > 8
+    ]
+    if not sentences:
+        sentences = [answer_text.strip()]
+
+    items: List[ClaimSupportItem] = []
+    for sent in sentences:
+        if not verified_texts:
+            items.append(ClaimSupportItem(statement=sent, status="unsupported", support_score=0.0))
+            continue
+
+        s_tokens = {t for t in re.findall(r"[a-z0-9]+", sent.lower()) if len(t) > 2}
+        if not s_tokens:
+            items.append(ClaimSupportItem(statement=sent, status="supported", support_score=1.0))
+            continue
+
+        best_overlap = 0.0
+        for txt in verified_texts:
+            c_tokens = set(re.findall(r"[a-z0-9]+", txt.lower()))
+            overlap = len(s_tokens & c_tokens) / len(s_tokens)
+            if overlap > best_overlap:
+                best_overlap = overlap
+
+        if best_overlap >= 0.55:
+            st = "supported"
+        elif best_overlap >= 0.25:
+            st = "partially_supported"
+        else:
+            st = "unsupported"
+
+        items.append(
+            ClaimSupportItem(
+                statement=sent,
+                status=st,
+                support_score=round(best_overlap, 3),
+            )
+        )
+
+    return items

@@ -5,9 +5,10 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from app.core.auth import get_current_user
 from app.core.config import get_settings
 from app.database.session import get_db
-from app.models.db_models import ApplicationSetting
+from app.models.db_models import ApplicationSetting, User
 from app.retrieval.retriever import VALID_STRATEGIES
 
 router = APIRouter(prefix="/settings", tags=["Settings"])
@@ -55,12 +56,16 @@ def _current_settings_dict() -> dict:
 
 
 @router.get("")
-def get_app_settings():
+def get_app_settings(current_user: User = Depends(get_current_user)):
     return _current_settings_dict()
 
 
 @router.put("")
-def update_app_settings(payload: SettingsPayload, db: Session = Depends(get_db)):
+def update_app_settings(
+    payload: SettingsPayload,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     s = get_settings()
     updates = payload.model_dump(exclude_none=True)
 

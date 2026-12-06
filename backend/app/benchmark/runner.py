@@ -64,6 +64,7 @@ def run_benchmark(
     strategies: Optional[List[str]] = None,
     top_k: int = 5,
     evaluate_answers: bool = True,
+    user_id: Optional[str] = None,
 ) -> BenchmarkRun:
     target_strategies = strategies or list(VALID_STRATEGIES)
     for s in target_strategies:
@@ -76,6 +77,7 @@ def run_benchmark(
 
     settings = get_settings()
     bm_run = BenchmarkRun(
+        user_id=user_id,
         dataset_id=dataset.id,
         strategies=target_strategies,
         top_k=top_k,
@@ -104,6 +106,7 @@ def run_benchmark(
                 strategy=strat,
                 top_k=top_k,
                 evaluate_answers=evaluate_answers,
+                user_id=user_id,
             )
             bm_res = BenchmarkResult(
                 benchmark_run_id=bm_run.id,

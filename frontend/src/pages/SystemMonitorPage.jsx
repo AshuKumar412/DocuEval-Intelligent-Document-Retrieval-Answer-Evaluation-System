@@ -14,17 +14,20 @@ function formatBytes(bytes) {
 export default function SystemMonitorPage() {
   const [deps, setDeps] = useState(null);
   const [overview, setOverview] = useState(null);
+  const [integrity, setIntegrity] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const load = async () => {
     setLoading(true);
     try {
-      const [d, o] = await Promise.all([
+      const [d, o, integ] = await Promise.all([
         healthService.getDependencies(),
         monitorService.getOverview(),
+        monitorService.getIntegrity().catch(() => null),
       ]);
       setDeps(d);
       setOverview(o);
+      setIntegrity(integ);
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -97,6 +100,36 @@ export default function SystemMonitorPage() {
           </div>
         </div>
       </div>
+
+      {integrity && (
+        <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="font-semibold text-sm">SQLite & ChromaDB Storage Integrity</h2>
+            <StatusBadge
+              status={integrity.healthy ? 'healthy' : 'degraded'}
+              label={integrity.healthy ? 'Consistent' : 'Issues Detected'}
+            />
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+            <div>
+              <span className="text-slate-500 block">Missing Source Files</span>
+              <span className="font-semibold text-sm">{integrity.summary.missing_source_files}</span>
+            </div>
+            <div>
+              <span className="text-slate-500 block">Incomplete Ingestions</span>
+              <span className="font-semibold text-sm">{integrity.summary.incomplete_ingestions}</span>
+            </div>
+            <div>
+              <span className="text-slate-500 block">Orphaned Chunks</span>
+              <span className="font-semibold text-sm">{integrity.summary.orphaned_chunks}</span>
+            </div>
+            <div>
+              <span className="text-slate-500 block">Missing Vectors</span>
+              <span className="font-semibold text-sm">{integrity.summary.missing_vectors}</span>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
         <h2 className="font-semibold text-sm">Recent System Events</h2>

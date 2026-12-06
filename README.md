@@ -8,6 +8,7 @@ DocuEval is a zero-paid-API, locally running enterprise document intelligence an
 
 ## Key Features
 
+- **Authentication & User Isolation**: Email/password registration and login (`bcrypt` + signed JWT HttpOnly cookies), protected routes, and user-scoped documents, chats, evaluations, and ChromaDB retrieval.
 - **Document Ingestion Pipeline**: Drag-and-drop multi-file upload (PDF, DOCX, TXT), SHA-256 duplicate detection, page-level metadata preservation, scanned PDF detection, and background processing.
 - **Dual Chunking Engine**: Fixed-size overlapping chunking (`simple`) and embedding-based boundary chunking (`semantic`).
 - **Four Retrieval Strategies**:
@@ -95,6 +96,11 @@ cd frontend && npm test
 - [Evaluation Methodology](docs/EVALUATION_METHODOLOGY.md)
 - [Technical Decisions](docs/DECISIONS.md)
 - [User Guide](docs/USER_GUIDE.md)
+- [Production Readiness](docs/PRODUCTION_READINESS.md)
+- [Security Audit](docs/SECURITY_AUDIT.md)
+- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
+- [Backup & Restore](docs/BACKUP_RESTORE.md)
+- [Live Test Report](docs/LIVE_TEST_REPORT.md)
 - [Project Progress](docs/PROJECT_PROGRESS.md)
 
 ---

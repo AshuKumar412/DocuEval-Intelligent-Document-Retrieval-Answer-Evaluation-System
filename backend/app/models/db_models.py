@@ -27,10 +27,23 @@ def new_uuid() -> str:
     return str(uuid.uuid4())
 
 
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(String(36), primary_key=True, default=new_uuid)
+    full_name = Column(String(255), nullable=False)
+    email = Column(String(255), nullable=False, unique=True, index=True)
+    hashed_password = Column(String(255), nullable=False)
+    is_active = Column(Boolean, nullable=False, default=True)
+    created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
+    updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+
+
 class Document(Base):
     __tablename__ = "documents"
 
     id = Column(String(36), primary_key=True, default=new_uuid)
+    user_id = Column(String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True)
     filename = Column(String(255), nullable=False)
     original_filename = Column(String(255), nullable=False)
     file_path = Column(String(512), nullable=False)
@@ -79,6 +92,7 @@ class ChatSession(Base):
     __tablename__ = "chat_sessions"
 
     id = Column(String(36), primary_key=True, default=new_uuid)
+    user_id = Column(String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True)
     title = Column(String(255), nullable=False, default="New Conversation")
     retrieval_strategy = Column(String(32), nullable=False, default="hybrid_rerank")
     created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
@@ -108,6 +122,7 @@ class EvaluationDataset(Base):
     __tablename__ = "evaluation_datasets"
 
     id = Column(String(36), primary_key=True, default=new_uuid)
+    user_id = Column(String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True)
     name = Column(String(255), nullable=False, unique=True)
     description = Column(Text, nullable=True)
     question_count = Column(Integer, nullable=False, default=0)
@@ -139,6 +154,7 @@ class EvaluationRun(Base):
     __tablename__ = "evaluation_runs"
 
     id = Column(String(36), primary_key=True, default=new_uuid)
+    user_id = Column(String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True)
     dataset_id = Column(String(36), ForeignKey("evaluation_datasets.id", ondelete="CASCADE"), nullable=False, index=True)
     retrieval_strategy = Column(String(32), nullable=False)
     top_k = Column(Integer, nullable=False, default=5)
@@ -209,6 +225,7 @@ class BenchmarkRun(Base):
     __tablename__ = "benchmark_runs"
 
     id = Column(String(36), primary_key=True, default=new_uuid)
+    user_id = Column(String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True)
     dataset_id = Column(String(36), ForeignKey("evaluation_datasets.id", ondelete="CASCADE"), nullable=False, index=True)
     strategies = Column(JSON, nullable=False)
     top_k = Column(Integer, nullable=False, default=5)

@@ -1,8 +1,9 @@
 """Health check endpoints."""
 
 from datetime import datetime, timezone
+import shutil
 import httpx
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -23,6 +24,26 @@ def health_check() -> HealthResponse:
         version=settings.APP_VERSION,
         timestamp=datetime.now(timezone.utc).isoformat(),
     )
+
+
+@router.get("/live")
+def liveness_check():
+    return {"status": "alive", "timestamp": datetime.now(timezone.utc).isoformat()}
+
+
+@router.get("/ready")
+def readiness_check(db: Session = Depends(get_db)):
+    try:
+        db.execute(text("SELECT 1"))
+        chroma_res = get_vector_store().health_check()
+        if chroma_res.get("status") != "healthy":
+            raise RuntimeError("ChromaDB not ready")
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Service not ready: {type(exc).__name__}",
+        )
+    return {"status": "ready", "timestamp": datetime.now(timezone.utc).isoformat()}
 
 
 @router.get("/dependencies", response_model=DependenciesHealthResponse)
@@ -70,6 +91,7 @@ def dependencies_health(db: Session = Depends(get_db)) -> DependenciesHealthResp
         )
 
     # 3. Ollama check
+    ollama_cli = shutil.which("ollama") is not None
     try:
         with httpx.Client(timeout=3.0) as client:
             resp = client.get(f"{settings.OLLAMA_BASE_URL.rstrip('/')}/api/tags")
@@ -84,6 +106,7 @@ def dependencies_health(db: Session = Depends(get_db)) -> DependenciesHealthResp
                     name="Ollama",
                     status="healthy" if model_installed else "degraded",
                     details={
+                        "cli_installed": ollama_cli,
                         "configured_model": settings.OLLAMA_MODEL,
                         "model_installed": model_installed,
                         "available_models": models,
@@ -98,13 +121,14 @@ def dependencies_health(db: Session = Depends(get_db)) -> DependenciesHealthResp
                 deps["ollama"] = DependencyStatus(
                     name="Ollama",
                     status="unavailable",
+                    details={"cli_installed": ollama_cli, "configured_model": settings.OLLAMA_MODEL},
                     message=f"Ollama returned HTTP {resp.status_code}",
                 )
     except Exception:
         deps["ollama"] = DependencyStatus(
             name="Ollama",
             status="unavailable",
-            details={"configured_model": settings.OLLAMA_MODEL},
+            details={"cli_installed": ollama_cli, "configured_model": settings.OLLAMA_MODEL},
             message=f"Ollama server not reachable at {settings.OLLAMA_BASE_URL}. Start Ollama and pull {settings.OLLAMA_MODEL}.",
         )
 

@@ -5,9 +5,10 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.benchmark.runner import compute_best_per_metric, run_benchmark
+from app.core.auth import get_current_user
 from app.database.session import get_db
 from app.llm.ollama_client import ModelNotInstalledError, OllamaTimeoutError, OllamaUnavailableError
-from app.models.db_models import BenchmarkResult, BenchmarkRun
+from app.models.db_models import BenchmarkResult, BenchmarkRun, EvaluationDataset, User
 from app.schemas.benchmark import BenchmarkResultSchema, BenchmarkRunRequest, BenchmarkRunResponse
 
 router = APIRouter(prefix="/benchmark", tags=["Benchmark"])
@@ -38,7 +39,18 @@ def _serialize_benchmark_run(db: Session, run: BenchmarkRun) -> BenchmarkRunResp
 
 
 @router.post("/run", response_model=BenchmarkRunResponse)
-def trigger_benchmark(payload: BenchmarkRunRequest, db: Session = Depends(get_db)):
+def trigger_benchmark(
+    payload: BenchmarkRunRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    dataset = (
+        db.query(EvaluationDataset)
+        .filter(EvaluationDataset.id == payload.dataset_id, EvaluationDataset.user_id == current_user.id)
+        .first()
+    )
+    if not dataset:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dataset not found.")
     try:
         run = run_benchmark(
             db=db,
@@ -46,6 +58,7 @@ def trigger_benchmark(payload: BenchmarkRunRequest, db: Session = Depends(get_db
             strategies=payload.strategies,
             top_k=payload.top_k,
             evaluate_answers=payload.evaluate_answers,
+            user_id=current_user.id,
         )
         return _serialize_benchmark_run(db, run)
     except OllamaUnavailableError as exc:
@@ -59,8 +72,16 @@ def trigger_benchmark(payload: BenchmarkRunRequest, db: Session = Depends(get_db
 
 
 @router.get("/results", response_model=List[BenchmarkRunResponse])
-def list_benchmark_results(db: Session = Depends(get_db)):
-    runs = db.query(BenchmarkRun).order_by(BenchmarkRun.created_at.desc()).all()
+def list_benchmark_results(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    runs = (
+        db.query(BenchmarkRun)
+        .filter(BenchmarkRun.user_id == current_user.id)
+        .order_by(BenchmarkRun.created_at.desc())
+        .all()
+    )
     return [_serialize_benchmark_run(db, r) for r in runs]
 
 
@@ -68,13 +89,18 @@ def list_benchmark_results(db: Session = Depends(get_db)):
 def get_latest_benchmark_comparison(
     run_id: Optional[str] = Query(default=None),
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     if run_id:
-        run = db.query(BenchmarkRun).filter(BenchmarkRun.id == run_id).first()
+        run = (
+            db.query(BenchmarkRun)
+            .filter(BenchmarkRun.id == run_id, BenchmarkRun.user_id == current_user.id)
+            .first()
+        )
     else:
         run = (
             db.query(BenchmarkRun)
-            .filter(BenchmarkRun.status == "COMPLETED")
+            .filter(BenchmarkRun.status == "COMPLETED", BenchmarkRun.user_id == current_user.id)
             .order_by(BenchmarkRun.created_at.desc())
             .first()
         )

@@ -9,7 +9,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { chatService, documentService } from '../services/api';
+import { chatService, documentService, healthService } from '../services/api';
 
 const STRATEGIES = [
   { value: 'simple', label: 'Simple Chunking + Vector' },
@@ -28,15 +28,20 @@ export default function AssistantPage() {
   const [topK, setTopK] = useState(5);
   const [question, setQuestion] = useState('');
   const [asking, setAsking] = useState(false);
+  const [ollamaStatus, setOllamaStatus] = useState(null);
 
   const loadSidebarData = async () => {
     try {
-      const [hist, docs] = await Promise.all([
+      const [hist, docs, deps] = await Promise.all([
         chatService.history(),
         documentService.list({ status: 'COMPLETED' }),
+        healthService.getDependencies().catch(() => null),
       ]);
       setSessions(hist || []);
       setDocuments(docs.documents || []);
+      if (deps?.dependencies?.ollama) {
+        setOllamaStatus(deps.dependencies.ollama);
+      }
     } catch (err) {
       toast.error(err.message);
     }
@@ -97,6 +102,7 @@ export default function AssistantPage() {
         content: res.answer,
         evidence_sufficient: res.evidence_sufficient,
         citations: res.citations,
+        claim_support: res.claim_support || [],
         retrieval_strategy: res.retrieval_strategy,
         latency_ms: res.total_latency_ms,
         model_used: res.model_used,
@@ -213,6 +219,14 @@ export default function AssistantPage() {
 
       {/* Main Chat Panel */}
       <div className="lg:col-span-3 flex flex-col rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+        {ollamaStatus && ollamaStatus.status !== 'healthy' && (
+          <div className="px-4 py-2.5 bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            <span>
+              <strong>Ollama Notice:</strong> {ollamaStatus.message}
+            </span>
+          </div>
+        )}
         <div className="flex-1 p-5 overflow-y-auto space-y-4">
           {messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center text-slate-500 dark:text-slate-400">
@@ -259,6 +273,35 @@ export default function AssistantPage() {
                           <span className="text-slate-400">· {m.latency_ms} ms</span>
                         )}
                       </div>
+
+                      {m.claim_support?.length > 0 && (
+                        <div className="space-y-1.5">
+                          <div className="text-xs font-semibold text-slate-500">
+                            Statement Evidence Check
+                          </div>
+                          <div className="space-y-1">
+                            {m.claim_support.map((cs, idx) => (
+                              <div
+                                key={idx}
+                                className="flex items-start justify-between gap-2 text-xs p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"
+                              >
+                                <span className="text-slate-700 dark:text-slate-300">{cs.statement}</span>
+                                <span
+                                  className={`shrink-0 px-2 py-0.5 rounded-full font-medium ${
+                                    cs.status === 'supported'
+                                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                                      : cs.status === 'partially_supported'
+                                      ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                                      : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+                                  }`}
+                                >
+                                  {cs.status.replace('_', ' ')}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
 
                       {m.citations?.length > 0 && (
                         <div className="space-y-1.5">

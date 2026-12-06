@@ -75,6 +75,14 @@ def validate_upload_file(
             if not (ct == "application/octet-stream" or (ext == "txt" and ct.startswith("text/"))):
                 raise ValueError(f"Invalid MIME type '{ct}' for .{ext} file.")
 
+    # Magic-byte / binary signature validation
+    if ext == "pdf" and not content.lstrip().startswith(b"%PDF-"):
+        raise ValueError("Invalid PDF signature: file header does not start with %PDF-.")
+    if ext == "docx" and not content.startswith(b"PK"):
+        raise ValueError("Invalid DOCX signature: file is not a valid OOXML archive.")
+    if ext == "txt" and b"\x00" in content[:4096]:
+        raise ValueError("Invalid TXT file: binary null bytes detected.")
+
     file_hash = compute_sha256(content)
     return safe_name, ext, file_hash
 
@@ -85,12 +93,16 @@ def save_uploaded_document(
     content_type: Optional[str],
     content: bytes,
     upload_dir: Optional[Path] = None,
+    user_id: Optional[str] = None,
 ) -> Document:
     """Validate, check duplicate hash, save file to disk, and create Document record."""
     settings = get_settings()
     safe_name, ext, file_hash = validate_upload_file(filename, content_type, content)
 
-    existing = db.query(Document).filter(Document.file_hash == file_hash).first()
+    dup_q = db.query(Document).filter(Document.file_hash == file_hash)
+    if user_id is not None:
+        dup_q = dup_q.filter(Document.user_id == user_id)
+    existing = dup_q.first()
     if existing:
         raise FileExistsError(
             f"Duplicate document detected: '{safe_name}' matches existing document '{existing.original_filename}'."
@@ -105,6 +117,7 @@ def save_uploaded_document(
 
     doc = Document(
         id=doc_id,
+        user_id=user_id,
         filename=disk_name,
         original_filename=safe_name,
         file_path=str(file_path),

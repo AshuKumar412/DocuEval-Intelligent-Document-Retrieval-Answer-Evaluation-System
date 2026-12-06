@@ -17,6 +17,12 @@ class CitationSchema(BaseModel):
     verified: bool
 
 
+class ClaimSupportSchema(BaseModel):
+    statement: str
+    status: str  # supported | partially_supported | unsupported
+    support_score: float
+
+
 class ChatAskRequest(BaseModel):
     question: str = Field(..., min_length=1)
     session_id: Optional[str] = None
@@ -33,6 +39,7 @@ class ChatAskResponse(BaseModel):
     answer: str
     evidence_sufficient: bool
     citations: List[CitationSchema]
+    claim_support: List[ClaimSupportSchema] = Field(default_factory=list)
     retrieval_strategy: str
     retrieval_latency_ms: float
     generation_latency_ms: float

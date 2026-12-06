@@ -7,10 +7,11 @@ from typing import List
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 from sqlalchemy.orm import Session
 
+from app.core.auth import get_current_user
 from app.database.session import get_db
 from app.evaluation.runner import run_evaluation
 from app.llm.ollama_client import ModelNotInstalledError, OllamaTimeoutError, OllamaUnavailableError
-from app.models.db_models import EvaluationDataset, EvaluationQuestion, EvaluationResult, EvaluationRun
+from app.models.db_models import EvaluationDataset, EvaluationQuestion, EvaluationResult, EvaluationRun, User
 from app.retrieval.retriever import VALID_STRATEGIES
 from app.schemas.evaluation import (
     EvaluationDatasetCreate,
@@ -49,13 +50,29 @@ def _add_questions_to_dataset(db: Session, dataset: EvaluationDataset, items: li
 
 
 @router.get("/datasets", response_model=List[EvaluationDatasetResponse])
-def list_datasets(db: Session = Depends(get_db)):
-    return db.query(EvaluationDataset).order_by(EvaluationDataset.created_at.desc()).all()
+def list_datasets(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return (
+        db.query(EvaluationDataset)
+        .filter(EvaluationDataset.user_id == current_user.id)
+        .order_by(EvaluationDataset.created_at.desc())
+        .all()
+    )
 
 
 @router.post("/datasets", response_model=EvaluationDatasetDetailResponse, status_code=status.HTTP_201_CREATED)
-def create_dataset(payload: EvaluationDatasetCreate, db: Session = Depends(get_db)):
-    existing = db.query(EvaluationDataset).filter(EvaluationDataset.name == payload.name).first()
+def create_dataset(
+    payload: EvaluationDatasetCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    existing = (
+        db.query(EvaluationDataset)
+        .filter(EvaluationDataset.name == payload.name, EvaluationDataset.user_id == current_user.id)
+        .first()
+    )
     if existing:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -63,6 +80,7 @@ def create_dataset(payload: EvaluationDatasetCreate, db: Session = Depends(get_d
         )
 
     dataset = EvaluationDataset(
+        user_id=current_user.id,
         name=payload.name.strip(),
         description=payload.description,
         question_count=len(payload.questions),
@@ -85,8 +103,13 @@ async def import_dataset(
     description: str = Form(default=""),
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
-    existing = db.query(EvaluationDataset).filter(EvaluationDataset.name == name.strip()).first()
+    existing = (
+        db.query(EvaluationDataset)
+        .filter(EvaluationDataset.name == name.strip(), EvaluationDataset.user_id == current_user.id)
+        .first()
+    )
     if existing:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -134,7 +157,12 @@ async def import_dataset(
     if not records:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No valid records found in file.")
 
-    dataset = EvaluationDataset(name=name.strip(), description=description or None, question_count=0)
+    dataset = EvaluationDataset(
+        user_id=current_user.id,
+        name=name.strip(),
+        description=description or None,
+        question_count=0,
+    )
     db.add(dataset)
     db.flush()
 
@@ -180,8 +208,16 @@ async def import_dataset(
 
 
 @router.get("/datasets/{dataset_id}", response_model=EvaluationDatasetDetailResponse)
-def get_dataset(dataset_id: str, db: Session = Depends(get_db)):
-    dataset = db.query(EvaluationDataset).filter(EvaluationDataset.id == dataset_id).first()
+def get_dataset(
+    dataset_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    dataset = (
+        db.query(EvaluationDataset)
+        .filter(EvaluationDataset.id == dataset_id, EvaluationDataset.user_id == current_user.id)
+        .first()
+    )
     if not dataset:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dataset not found.")
     questions = db.query(EvaluationQuestion).filter(EvaluationQuestion.dataset_id == dataset_id).all()
@@ -192,8 +228,17 @@ def get_dataset(dataset_id: str, db: Session = Depends(get_db)):
 
 
 @router.put("/datasets/{dataset_id}", response_model=EvaluationDatasetDetailResponse)
-def update_dataset(dataset_id: str, payload: EvaluationDatasetUpdate, db: Session = Depends(get_db)):
-    dataset = db.query(EvaluationDataset).filter(EvaluationDataset.id == dataset_id).first()
+def update_dataset(
+    dataset_id: str,
+    payload: EvaluationDatasetUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    dataset = (
+        db.query(EvaluationDataset)
+        .filter(EvaluationDataset.id == dataset_id, EvaluationDataset.user_id == current_user.id)
+        .first()
+    )
     if not dataset:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dataset not found.")
 
@@ -216,8 +261,16 @@ def update_dataset(dataset_id: str, payload: EvaluationDatasetUpdate, db: Sessio
 
 
 @router.delete("/datasets/{dataset_id}")
-def delete_dataset(dataset_id: str, db: Session = Depends(get_db)):
-    dataset = db.query(EvaluationDataset).filter(EvaluationDataset.id == dataset_id).first()
+def delete_dataset(
+    dataset_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    dataset = (
+        db.query(EvaluationDataset)
+        .filter(EvaluationDataset.id == dataset_id, EvaluationDataset.user_id == current_user.id)
+        .first()
+    )
     if not dataset:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dataset not found.")
     db.delete(dataset)
@@ -226,12 +279,23 @@ def delete_dataset(dataset_id: str, db: Session = Depends(get_db)):
 
 
 @router.post("/run", response_model=EvaluationRunResponse)
-def trigger_evaluation(payload: EvaluationRunRequest, db: Session = Depends(get_db)):
+def trigger_evaluation(
+    payload: EvaluationRunRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     if payload.strategy not in VALID_STRATEGIES:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Invalid strategy '{payload.strategy}'.",
         )
+    dataset = (
+        db.query(EvaluationDataset)
+        .filter(EvaluationDataset.id == payload.dataset_id, EvaluationDataset.user_id == current_user.id)
+        .first()
+    )
+    if not dataset:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dataset not found.")
     try:
         run = run_evaluation(
             db=db,
@@ -239,6 +303,7 @@ def trigger_evaluation(payload: EvaluationRunRequest, db: Session = Depends(get_
             strategy=payload.strategy,
             top_k=payload.top_k,
             evaluate_answers=payload.evaluate_answers,
+            user_id=current_user.id,
         )
         return run
     except OllamaUnavailableError as exc:
@@ -252,21 +317,45 @@ def trigger_evaluation(payload: EvaluationRunRequest, db: Session = Depends(get_
 
 
 @router.get("/runs", response_model=List[EvaluationRunResponse])
-def list_evaluation_runs(db: Session = Depends(get_db)):
-    return db.query(EvaluationRun).order_by(EvaluationRun.created_at.desc()).all()
+def list_evaluation_runs(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return (
+        db.query(EvaluationRun)
+        .filter(EvaluationRun.user_id == current_user.id)
+        .order_by(EvaluationRun.created_at.desc())
+        .all()
+    )
 
 
 @router.get("/runs/{run_id}", response_model=EvaluationRunResponse)
-def get_evaluation_run(run_id: str, db: Session = Depends(get_db)):
-    run = db.query(EvaluationRun).filter(EvaluationRun.id == run_id).first()
+def get_evaluation_run(
+    run_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    run = (
+        db.query(EvaluationRun)
+        .filter(EvaluationRun.id == run_id, EvaluationRun.user_id == current_user.id)
+        .first()
+    )
     if not run:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Evaluation run not found.")
     return run
 
 
 @router.get("/runs/{run_id}/results", response_model=List[EvaluationResultSchema])
-def get_evaluation_run_results(run_id: str, db: Session = Depends(get_db)):
-    run = db.query(EvaluationRun).filter(EvaluationRun.id == run_id).first()
+def get_evaluation_run_results(
+    run_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    run = (
+        db.query(EvaluationRun)
+        .filter(EvaluationRun.id == run_id, EvaluationRun.user_id == current_user.id)
+        .first()
+    )
     if not run:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Evaluation run not found.")
     return db.query(EvaluationResult).filter(EvaluationResult.run_id == run_id).all()

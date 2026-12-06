@@ -18,6 +18,7 @@ from app.evaluation.metrics import (
 )
 from app.llm.ollama_client import OllamaError, OllamaService, get_ollama_service
 from app.models.db_models import (
+    Document,
     EvaluationDataset,
     EvaluationQuestion,
     EvaluationResult,
@@ -37,6 +38,7 @@ def run_evaluation(
     vector_store: Optional[ChromaVectorStore] = None,
     embedding_engine: Optional[EmbeddingEngine] = None,
     ollama_service: Optional[OllamaService] = None,
+    user_id: Optional[str] = None,
 ) -> EvaluationRun:
     """Execute evaluation over all questions in a dataset and persist results."""
     if strategy not in VALID_STRATEGIES:
@@ -61,6 +63,7 @@ def run_evaluation(
     ollama = ollama_service or get_ollama_service()
 
     run = EvaluationRun(
+        user_id=user_id,
         dataset_id=dataset.id,
         retrieval_strategy=strategy,
         top_k=top_k,
@@ -93,6 +96,15 @@ def run_evaluation(
     ret_lat_list, gen_lat_list = [], []
     passed_count = 0
 
+    scoped_doc_ids = None
+    if user_id is not None:
+        scoped_doc_ids = [
+            row[0]
+            for row in db.query(Document.id)
+            .filter(Document.user_id == user_id, Document.status == "COMPLETED")
+            .all()
+        ]
+
     try:
         for q in questions:
             expected_sources = list(q.expected_sources or [])
@@ -106,6 +118,7 @@ def run_evaluation(
                 query=q.question,
                 strategy=strategy,
                 top_k=max(top_k, 5),
+                document_ids=scoped_doc_ids,
                 vector_store=vs,
                 embedding_engine=embedder,
             )

@@ -1,16 +1,34 @@
 import axios from 'axios';
 
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? 'http://localhost:8000/api/v1' : '/api/v1');
 
 const api = axios.create({
   baseURL: API_BASE_URL,
   timeout: 180000,
+  withCredentials: true,
+});
+
+// In-memory access token fallback (never stored in localStorage)
+let inMemoryToken = null;
+export const setInMemoryToken = (token) => {
+  inMemoryToken = token || null;
+};
+
+api.interceptors.request.use((config) => {
+  if (inMemoryToken) {
+    config.headers.Authorization = `Bearer ${inMemoryToken}`;
+  }
+  return config;
 });
 
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    if (error.response?.status === 401) {
+      inMemoryToken = null;
+    }
     const message =
       error.response?.data?.detail ||
       error.message ||
@@ -19,6 +37,13 @@ api.interceptors.response.use(
   }
 );
 
+export const authService = {
+  register: (payload) => api.post('/auth/register', payload).then((r) => r.data),
+  login: (payload) => api.post('/auth/login', payload).then((r) => r.data),
+  me: () => api.get('/auth/me').then((r) => r.data),
+  logout: () => api.post('/auth/logout').then((r) => r.data),
+};
+
 export const healthService = {
   getHealth: () => api.get('/health').then((r) => r.data),
   getDependencies: () => api.get('/health/dependencies').then((r) => r.data),
@@ -26,6 +51,7 @@ export const healthService = {
 
 export const monitorService = {
   getOverview: () => api.get('/monitor/overview').then((r) => r.data),
+  getIntegrity: () => api.get('/monitor/integrity').then((r) => r.data),
 };
 
 export const documentService = {

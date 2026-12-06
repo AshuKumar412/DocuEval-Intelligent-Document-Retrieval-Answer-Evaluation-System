@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+import secrets
 from typing import List
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -9,6 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Project root is two levels up from backend/app/core/config.py -> backend -> DocuEval
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
+_EPHEMERAL_DEV_SECRET = secrets.token_urlsafe(32)
 
 
 class Settings(BaseSettings):
@@ -38,9 +40,25 @@ class Settings(BaseSettings):
     EVALUATION_DIR: str = "data/evaluation"
     SQLITE_DB_PATH: str = "data/docueval.db"
 
-    # Upload Limits
+    # Upload Limits & Security
     MAX_UPLOAD_SIZE_MB: int = 50
     ALLOWED_EXTENSIONS: str = "pdf,docx,txt"
+    RATE_LIMIT_PER_MINUTE: int = 120
+
+    # Authentication & JWT
+    JWT_SECRET_KEY: str = ""
+    JWT_ALGORITHM: str = "HS256"
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+    COOKIE_SECURE: bool = False
+    COOKIE_SAMESITE: str = "lax"
+
+    @property
+    def effective_jwt_secret(self) -> str:
+        if self.JWT_SECRET_KEY and len(self.JWT_SECRET_KEY.strip()) >= 16:
+            return self.JWT_SECRET_KEY.strip()
+        if self.APP_ENV == "production":
+            raise RuntimeError("JWT_SECRET_KEY must be set to a strong secret (>=16 chars) in production.")
+        return _EPHEMERAL_DEV_SECRET
 
     # Chunking Defaults
     DEFAULT_CHUNK_SIZE: int = 1000

@@ -1,21 +1,14 @@
 # DocuEval – Project Progress
 
 ## Current Phase
-Phase 10 – Final Stabilization & Verification (Completed)
+Phase 12 – Authentication, Production Hardening, Cloud Config & Verification (Completed locally)
 
 ## Completed Tasks
-- Phase 1: Project structure, `.gitignore`, `.env.example`, FastAPI app, SQLite + SQLAlchemy 12-table schema, ChromaDB client, React + Vite + Tailwind layout, Windows scripts.
-- Phase 2: Document upload (single & batch), PDF/DOCX/TXT extraction, SHA-256 duplicate detection, background processing, preview, reprocessing, deletion.
-- Phase 3: Simple & semantic chunking, SentenceTransformers embedding engine, persistent ChromaDB indexing.
-- Phase 4: Four retrieval strategies (`simple`, `semantic`, `hybrid` with RRF, `hybrid_rerank` with CrossEncoder), Retrieval Playground API.
-- Phase 5: Ollama LLM service, grounded prompting, backend citation verification, evidence sufficiency checks, Chat API.
-- Phase 6: Evaluation dataset manager (CRUD + CSV/JSON import), Recall@1/3/5, Precision@1/3/5, MRR, Answer Correctness, Faithfulness, regression checking.
-- Phase 7: 4-strategy Benchmark Lab runner, best-per-metric comparison, CSV/JSON report export.
-- Phase 8: Complete 9-page Enterprise React frontend (`Overview`, `Documents`, `AI Assistant`, `Retrieval Playground`, `Evaluation Center`, `Benchmark Lab`, `Evaluation Dataset`, `System Monitor`, `Settings`).
-- Phase 9: 12 backend Pytest tests, 2 frontend Vitest tests, deterministic CI regression script, `.github/workflows/evaluation.yml`.
-- Phase 10: Complete documentation (`README.md`, `ARCHITECTURE.md`, `EVALUATION_METHODOLOGY.md`, `DECISIONS.md`, `USER_GUIDE.md`) and script verification.
+- **Authentication & User Isolation**: Implemented email/password Register & Login (`bcrypt` + HS256 JWT + HttpOnly cookie + in-memory Bearer fallback), `ProtectedRoute` / `PublicOnlyRoute`, Logout, non-destructive SQLite `user_id` migration, and strict user-scoped document/chat/retrieval/evaluation/benchmark/report isolation.
+- **Deployment & Infrastructure Configs**: Created `backend/Dockerfile`, `backend/.dockerignore`, `backend/requirements-prod.txt`, `docker-compose.yml`, `nginx/docueval.conf`, `frontend/vercel.json`, `.env.production.example`, `scripts/deploy-ec2.sh`, `scripts/backup-prod.sh`.
+- **Documentation**: Created/updated `PHASE_12_DEPLOYMENT_PLAN.md` (with INR cost analysis), `CLOUD_ARCHITECTURE.md`, `PRODUCTION_ENVIRONMENT.md`, `DEPLOYMENT_GUIDE.md`, `BACKUP_RESTORE.md`, `SECURITY_AUDIT.md`, `README.md`.
 
 ## Test Results
-- Backend Pytest: 12 passed (0 failed).
-- Frontend Vitest: 2 passed (0 failed); Vite production build succeeded.
-- CI Regression Evaluation (`ci_regression`): PASSED (Recall@5 = 1.0, MRR = 1.0).
+- **Backend Pytest**: 18 passed, 1 skipped (`test_live_ollama_grounded_generation` — Ollama server not running).
+- **Frontend Vitest**: 3 passed; `vite build` succeeded (`0` occurrences of `localhost:8000` in prod bundle).
+- **CI Regression (`ci_regression`)**: PASSED (`Recall@5 = 1.0`, `MRR = 1.0`).

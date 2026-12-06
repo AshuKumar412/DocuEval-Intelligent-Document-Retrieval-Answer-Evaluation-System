@@ -7,8 +7,10 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import get_settings
 from app.core.logging import logger
+from app.core.security import RateLimitMiddleware, SecurityHeadersMiddleware
 from app.database.session import init_db
 from app.api.v1 import (
+    auth,
     benchmark,
     chat,
     documents,
@@ -50,6 +52,8 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    app.add_middleware(SecurityHeadersMiddleware)
+    app.add_middleware(RateLimitMiddleware)
 
     @app.exception_handler(Exception)
     async def global_exception_handler(request: Request, exc: Exception):
@@ -63,6 +67,7 @@ def create_app() -> FastAPI:
         )
 
     app.include_router(health.router, prefix="/api/v1")
+    app.include_router(auth.router, prefix="/api/v1")
     app.include_router(documents.router, prefix="/api/v1")
     app.include_router(retrieval.router, prefix="/api/v1")
     app.include_router(chat.router, prefix="/api/v1")

@@ -111,14 +111,33 @@ def test_evaluation_runner_with_mocked_llm(test_db_session, test_vector_store, t
 
 
 def test_benchmark_four_strategies_and_api_endpoints(client, test_db_session, test_vector_store, temp_dirs):
+    reg = client.post(
+        "/api/v1/auth/register",
+        json={
+            "full_name": "Benchmark User",
+            "email": "bench@example.com",
+            "password": "StrongPass!1",
+            "confirm_password": "StrongPass!1",
+        },
+    )
+    assert reg.status_code == 201
+    user_id = reg.json()["id"]
+    login = client.post("/api/v1/auth/login", json={"email": "bench@example.com", "password": "StrongPass!1"})
+    headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+
     embedder = EmbeddingEngine(use_mock=True)
     pdf_bytes = _make_pdf("DocuEval supports four retrieval strategies: simple, semantic, hybrid, and hybrid_rerank.")
     doc = save_uploaded_document(
-        test_db_session, "arch.pdf", "application/pdf", pdf_bytes, upload_dir=temp_dirs / "uploads"
+        test_db_session,
+        "arch.pdf",
+        "application/pdf",
+        pdf_bytes,
+        upload_dir=temp_dirs / "uploads",
+        user_id=user_id,
     )
     process_document(doc.id, test_db_session, vector_store=test_vector_store, embedding_engine=embedder)
 
-    ds = EvaluationDataset(name="Arch QA", description="Benchmark test", question_count=1)
+    ds = EvaluationDataset(user_id=user_id, name="Arch QA", description="Benchmark test", question_count=1)
     test_db_session.add(ds)
     test_db_session.flush()
     test_db_session.add(
@@ -144,6 +163,7 @@ def test_benchmark_four_strategies_and_api_endpoints(client, test_db_session, te
             strategies=["simple", "semantic", "hybrid", "hybrid_rerank"],
             top_k=3,
             evaluate_answers=False,
+            user_id=user_id,
         )
     finally:
         eval_runner.get_vector_store = orig_vs
@@ -155,22 +175,22 @@ def test_benchmark_four_strategies_and_api_endpoints(client, test_db_session, te
     assert "avg_retrieval_latency_ms" in best
 
     # Verify API endpoints for benchmark, reports, monitor, settings
-    res_list = client.get("/api/v1/benchmark/results")
+    res_list = client.get("/api/v1/benchmark/results", headers=headers)
     assert res_list.status_code == 200
     assert len(res_list.json()) >= 1
 
-    rep_json = client.get(f"/api/v1/reports/benchmark/{bm.id}?format=json")
+    rep_json = client.get(f"/api/v1/reports/benchmark/{bm.id}?format=json", headers=headers)
     assert rep_json.status_code == 200
     assert rep_json.json()["benchmark_run_id"] == bm.id
 
-    rep_csv = client.get(f"/api/v1/reports/benchmark/{bm.id}?format=csv")
+    rep_csv = client.get(f"/api/v1/reports/benchmark/{bm.id}?format=csv", headers=headers)
     assert rep_csv.status_code == 200
     assert "strategy,recall_at_1" in rep_csv.text
 
-    mon = client.get("/api/v1/monitor/overview")
+    mon = client.get("/api/v1/monitor/overview", headers=headers)
     assert mon.status_code == 200
     assert mon.json()["stats"]["total_documents"] >= 1
 
-    sett = client.get("/api/v1/settings")
+    sett = client.get("/api/v1/settings", headers=headers)
     assert sett.status_code == 200
     assert "ollama_model" in sett.json()

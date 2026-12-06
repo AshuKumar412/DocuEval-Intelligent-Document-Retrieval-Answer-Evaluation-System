@@ -42,6 +42,10 @@ class OllamaTimeoutError(OllamaError):
     """Raised when Ollama generation times out."""
 
 
+class OllamaInvalidResponseError(OllamaError):
+    """Raised when Ollama returns malformed or empty response."""
+
+
 @dataclass
 class LLMGenerationResult:
     answer: str
@@ -166,8 +170,20 @@ class OllamaService:
                 )
             raise OllamaError(f"Ollama returned HTTP {resp.status_code}: {detail}")
 
-        data = resp.json()
+        try:
+            data = resp.json()
+        except Exception as exc:
+            raise OllamaInvalidResponseError(f"Ollama returned invalid JSON: {exc}") from exc
+
+        if data.get("error"):
+            raise OllamaError(f"Ollama model error: {data['error']}")
+
         content = (data.get("message") or {}).get("content", "").strip()
+        if not content:
+            raise OllamaInvalidResponseError(
+                f"Ollama model '{target_model}' returned an empty response."
+            )
+
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         logger.info("Ollama generated answer using %s in %.1f ms", target_model, latency_ms)
         return LLMGenerationResult(answer=content, model_used=target_model, latency_ms=latency_ms)

@@ -1,7 +1,7 @@
 """SQLAlchemy database engine, session management, and initialization."""
 
 from typing import Generator
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, text
 from sqlalchemy.orm import declarative_base, sessionmaker, Session
 
 from app.core.config import get_settings
@@ -69,3 +69,17 @@ def init_db(engine=None) -> None:
     from app.models import db_models  # noqa: F401
     target_engine = engine or get_engine()
     Base.metadata.create_all(bind=target_engine)
+
+    # Non-destructive schema migration: add user_id column to existing tables if upgrading
+    tables_needing_user_id = (
+        "documents",
+        "chat_sessions",
+        "evaluation_datasets",
+        "evaluation_runs",
+        "benchmark_runs",
+    )
+    with target_engine.begin() as conn:
+        for tbl in tables_needing_user_id:
+            cols = [row[1] for row in conn.execute(text(f"PRAGMA table_info({tbl})")).fetchall()]
+            if "user_id" not in cols:
+                conn.execute(text(f"ALTER TABLE {tbl} ADD COLUMN user_id VARCHAR(36)"))

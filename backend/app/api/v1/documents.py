@@ -4,13 +4,14 @@ from typing import List, Optional
 from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Query, UploadFile, status
 from sqlalchemy.orm import Session
 
+from app.core.auth import get_current_user
 from app.database.session import get_db
 from app.ingestion.pipeline import (
     delete_document_and_data,
     process_document_background,
     save_uploaded_document,
 )
-from app.models.db_models import Document, DocumentChunk
+from app.models.db_models import Document, DocumentChunk, User
 from app.schemas.documents import (
     BatchUploadItemResult,
     BatchUploadResponse,
@@ -29,10 +30,13 @@ async def upload_document(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     content = await file.read()
     try:
-        doc = save_uploaded_document(db, file.filename or "", file.content_type, content)
+        doc = save_uploaded_document(
+            db, file.filename or "", file.content_type, content, user_id=current_user.id
+        )
     except FileExistsError as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc))
     except ValueError as exc:
@@ -47,6 +51,7 @@ async def upload_batch(
     background_tasks: BackgroundTasks,
     files: List[UploadFile] = File(...),
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     results: List[BatchUploadItemResult] = []
     accepted = 0
@@ -56,7 +61,9 @@ async def upload_batch(
         content = await f.read()
         fname = f.filename or "unknown"
         try:
-            doc = save_uploaded_document(db, fname, f.content_type, content)
+            doc = save_uploaded_document(
+                db, fname, f.content_type, content, user_id=current_user.id
+            )
             background_tasks.add_task(process_document_background, doc.id)
             results.append(
                 BatchUploadItemResult(
@@ -83,8 +90,9 @@ def list_documents(
     status_filter: Optional[str] = Query(default=None, alias="status"),
     file_type: Optional[str] = Query(default=None),
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
-    query = db.query(Document)
+    query = db.query(Document).filter(Document.user_id == current_user.id)
     if search:
         query = query.filter(Document.original_filename.ilike(f"%{search}%"))
     if status_filter:
@@ -97,16 +105,32 @@ def list_documents(
 
 
 @router.get("/{document_id}", response_model=DocumentResponse)
-def get_document(document_id: str, db: Session = Depends(get_db)):
-    doc = db.query(Document).filter(Document.id == document_id).first()
+def get_document(
+    document_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    doc = (
+        db.query(Document)
+        .filter(Document.id == document_id, Document.user_id == current_user.id)
+        .first()
+    )
     if not doc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
     return doc
 
 
 @router.get("/{document_id}/status", response_model=DocumentStatusResponse)
-def get_document_status(document_id: str, db: Session = Depends(get_db)):
-    doc = db.query(Document).filter(Document.id == document_id).first()
+def get_document_status(
+    document_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    doc = (
+        db.query(Document)
+        .filter(Document.id == document_id, Document.user_id == current_user.id)
+        .first()
+    )
     if not doc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
     return DocumentStatusResponse(
@@ -126,8 +150,13 @@ def preview_document(
     strategy: str = Query(default="simple"),
     limit: int = Query(default=50, ge=1, le=200),
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
-    doc = db.query(Document).filter(Document.id == document_id).first()
+    doc = (
+        db.query(Document)
+        .filter(Document.id == document_id, Document.user_id == current_user.id)
+        .first()
+    )
     if not doc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
 
@@ -165,10 +194,19 @@ def preview_document(
 
 
 @router.delete("/{document_id}")
-def delete_document(document_id: str, db: Session = Depends(get_db)):
-    deleted = delete_document_and_data(document_id, db)
-    if not deleted:
+def delete_document(
+    document_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    doc = (
+        db.query(Document)
+        .filter(Document.id == document_id, Document.user_id == current_user.id)
+        .first()
+    )
+    if not doc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
+    delete_document_and_data(document_id, db)
     return {"status": "deleted", "document_id": document_id}
 
 
@@ -177,8 +215,13 @@ def reprocess_document(
     document_id: str,
     background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
-    doc = db.query(Document).filter(Document.id == document_id).first()
+    doc = (
+        db.query(Document)
+        .filter(Document.id == document_id, Document.user_id == current_user.id)
+        .first()
+    )
     if not doc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
 

@@ -6,9 +6,10 @@ import json
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
+from app.core.auth import get_current_user
 from app.core.config import get_settings
 from app.database.session import get_db
-from app.models.db_models import BenchmarkResult, BenchmarkRun, EvaluationResult, EvaluationRun
+from app.models.db_models import BenchmarkResult, BenchmarkRun, EvaluationResult, EvaluationRun, User
 
 router = APIRouter(prefix="/reports", tags=["Reports"])
 
@@ -18,8 +19,13 @@ def export_evaluation_report(
     run_id: str,
     format: str = Query(default="json", pattern="^(json|csv)$"),
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
-    run = db.query(EvaluationRun).filter(EvaluationRun.id == run_id).first()
+    run = (
+        db.query(EvaluationRun)
+        .filter(EvaluationRun.id == run_id, EvaluationRun.user_id == current_user.id)
+        .first()
+    )
     if not run:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Evaluation run not found.")
 
@@ -129,8 +135,13 @@ def export_benchmark_report(
     run_id: str,
     format: str = Query(default="json", pattern="^(json|csv)$"),
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
-    bm_run = db.query(BenchmarkRun).filter(BenchmarkRun.id == run_id).first()
+    bm_run = (
+        db.query(BenchmarkRun)
+        .filter(BenchmarkRun.id == run_id, BenchmarkRun.user_id == current_user.id)
+        .first()
+    )
     if not bm_run:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Benchmark run not found.")
 

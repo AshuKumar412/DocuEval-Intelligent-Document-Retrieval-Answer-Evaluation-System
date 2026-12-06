@@ -5,17 +5,23 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
+from app.core.auth import get_current_user
 from app.core.config import get_settings
+from app.database.integrity import check_storage_integrity
 from app.database.session import get_db
+from app.vectorstore.chroma_client import get_vector_store
 from app.models.db_models import (
     BenchmarkResult,
     BenchmarkRun,
     ChatMessage,
+    ChatSession,
     Document,
     DocumentChunk,
+    EvaluationDataset,
     EvaluationQuestion,
     EvaluationRun,
     SystemEvent,
+    User,
 )
 
 router = APIRouter(prefix="/monitor", tags=["Monitor"])
@@ -28,37 +34,75 @@ def _dir_size_bytes(path: Path) -> int:
 
 
 @router.get("/overview")
-def get_dashboard_overview(db: Session = Depends(get_db)):
+def get_dashboard_overview(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     settings = get_settings()
 
-    total_docs = db.query(func.count(Document.id)).scalar() or 0
-    processed_docs = db.query(func.count(Document.id)).filter(Document.status == "COMPLETED").scalar() or 0
-    failed_docs = db.query(func.count(Document.id)).filter(Document.status == "FAILED").scalar() or 0
-    total_chunks = db.query(func.count(DocumentChunk.id)).scalar() or 0
-    total_questions = db.query(func.count(EvaluationQuestion.id)).scalar() or 0
-    total_eval_runs = db.query(func.count(EvaluationRun.id)).scalar() or 0
+    total_docs = (
+        db.query(func.count(Document.id))
+        .filter(Document.user_id == current_user.id)
+        .scalar()
+        or 0
+    )
+    processed_docs = (
+        db.query(func.count(Document.id))
+        .filter(Document.user_id == current_user.id, Document.status == "COMPLETED")
+        .scalar()
+        or 0
+    )
+    failed_docs = (
+        db.query(func.count(Document.id))
+        .filter(Document.user_id == current_user.id, Document.status == "FAILED")
+        .scalar()
+        or 0
+    )
+    total_chunks = (
+        db.query(func.count(DocumentChunk.id))
+        .join(Document, DocumentChunk.document_id == Document.id)
+        .filter(Document.user_id == current_user.id)
+        .scalar()
+        or 0
+    )
+    total_questions = (
+        db.query(func.count(EvaluationQuestion.id))
+        .join(EvaluationDataset, EvaluationQuestion.dataset_id == EvaluationDataset.id)
+        .filter(EvaluationDataset.user_id == current_user.id)
+        .scalar()
+        or 0
+    )
+    total_eval_runs = (
+        db.query(func.count(EvaluationRun.id))
+        .filter(EvaluationRun.user_id == current_user.id)
+        .scalar()
+        or 0
+    )
 
     recent_docs = (
         db.query(Document)
+        .filter(Document.user_id == current_user.id)
         .order_by(Document.uploaded_at.desc())
         .limit(5)
         .all()
     )
     recent_queries = (
         db.query(ChatMessage)
-        .filter(ChatMessage.role == "user")
+        .join(ChatSession, ChatMessage.session_id == ChatSession.id)
+        .filter(ChatSession.user_id == current_user.id, ChatMessage.role == "user")
         .order_by(ChatMessage.created_at.desc())
         .limit(5)
         .all()
     )
     latest_eval = (
         db.query(EvaluationRun)
+        .filter(EvaluationRun.user_id == current_user.id)
         .order_by(EvaluationRun.created_at.desc())
         .first()
     )
     latest_benchmark = (
         db.query(BenchmarkRun)
-        .filter(BenchmarkRun.status == "COMPLETED")
+        .filter(BenchmarkRun.user_id == current_user.id, BenchmarkRun.status == "COMPLETED")
         .order_by(BenchmarkRun.created_at.desc())
         .first()
     )
@@ -149,3 +193,12 @@ def get_dashboard_overview(db: Session = Depends(get_db)):
             "sqlite_bytes": settings.sqlite_path.stat().st_size if settings.sqlite_path.exists() else 0,
         },
     }
+
+
+@router.get("/integrity")
+def get_storage_integrity(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    vs = get_vector_store()
+    return check_storage_integrity(db, vs)
