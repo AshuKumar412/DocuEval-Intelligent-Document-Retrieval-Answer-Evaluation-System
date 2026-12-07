@@ -44,13 +44,15 @@ def assess_evidence_sufficiency(
 
     has_relevant_signal = False
     for c in chunks:
+        strong_semantic = c.vector_score is not None and c.vector_score >= max(similarity_threshold, 0.35)
+        strong_rerank = c.rerank_score is not None and c.rerank_score >= 0.0
         vec_ok = c.vector_score is not None and c.vector_score >= similarity_threshold
         bm25_ok = c.bm25_score is not None and c.bm25_score > 0.0
         rerank_ok = c.rerank_score is not None and c.rerank_score > -2.0
         c_tokens = set(re.findall(r"[a-z0-9]+", c.text.lower()))
         lexical_overlap = len(meaningful_q & c_tokens) > 0 if meaningful_q else True
 
-        if (vec_ok or bm25_ok or rerank_ok) and lexical_overlap:
+        if strong_semantic or strong_rerank or ((vec_ok or bm25_ok or rerank_ok) and lexical_overlap):
             has_relevant_signal = True
             break
 

@@ -1,4 +1,4 @@
-"""Live Ollama integration test (skipped automatically when Ollama/model is unavailable)."""
+"""Live Ollama integration tests (skipped automatically when Ollama/model is unavailable)."""
 
 import pytest
 from app.llm.ollama_client import OllamaService
@@ -9,6 +9,14 @@ def _live_ollama_ready() -> bool:
     svc = OllamaService()
     status = svc.check_availability()
     return bool(status.get("reachable") and status.get("model_installed"))
+
+
+@pytest.mark.skipif(not _live_ollama_ready(), reason="Live Ollama server or configured model unavailable")
+def test_live_ollama_general_conversation():
+    svc = OllamaService()
+    res = svc.generate_general_answer("What is machine learning? Answer in two sentences.")
+    assert len(res.answer.strip()) > 20
+    assert res.latency_ms > 0
 
 
 @pytest.mark.skipif(not _live_ollama_ready(), reason="Live Ollama server or configured model unavailable")

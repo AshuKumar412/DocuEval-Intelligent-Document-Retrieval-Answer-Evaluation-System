@@ -26,6 +26,7 @@ class ClaimSupportSchema(BaseModel):
 class ChatAskRequest(BaseModel):
     question: str = Field(..., min_length=1)
     session_id: Optional[str] = None
+    mode: str = Field(default="document")  # document | general
     strategy: str = Field(default="hybrid_rerank")
     top_k: int = Field(default=5, ge=1, le=20)
     document_ids: Optional[List[str]] = None
@@ -37,6 +38,7 @@ class ChatAskResponse(BaseModel):
     message_id: str
     question: str
     answer: str
+    mode: str = "document"
     evidence_sufficient: bool
     citations: List[CitationSchema]
     claim_support: List[ClaimSupportSchema] = Field(default_factory=list)

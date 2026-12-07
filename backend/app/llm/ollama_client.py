@@ -25,6 +25,12 @@ Distinguish between facts directly stated in documents and reasonable interpreta
 
 If multiple documents disagree, explain the conflict rather than selecting an unsupported answer."""
 
+GENERAL_SYSTEM_PROMPT = """You are DocuEval AI, a helpful, accurate, and concise assistant.
+
+Answer general knowledge questions clearly and accurately.
+
+Do not claim to be citing user documents when answering in general conversation mode."""
+
 
 class OllamaError(Exception):
     """Base error for Ollama failures."""
@@ -121,21 +127,14 @@ class OllamaService:
                 "error": str(exc),
             }
 
-    def generate_answer(
+    def _call_ollama_chat(
         self,
-        query: str,
-        chunks: List[RetrievedChunk],
-        model: Optional[str] = None,
+        messages: List[dict],
+        target_model: str,
     ) -> LLMGenerationResult:
-        target_model = model or self.model
-        user_prompt = build_context_prompt(query, chunks)
-
         payload = {
             "model": target_model,
-            "messages": [
-                {"role": "system", "content": GROUNDED_SYSTEM_PROMPT},
-                {"role": "user", "content": user_prompt},
-            ],
+            "messages": messages,
             "stream": False,
             "options": {
                 "temperature": self.temperature,
@@ -187,6 +186,34 @@ class OllamaService:
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         logger.info("Ollama generated answer using %s in %.1f ms", target_model, latency_ms)
         return LLMGenerationResult(answer=content, model_used=target_model, latency_ms=latency_ms)
+
+    def generate_answer(
+        self,
+        query: str,
+        chunks: List[RetrievedChunk],
+        model: Optional[str] = None,
+        history: Optional[List[dict]] = None,
+    ) -> LLMGenerationResult:
+        target_model = model or self.model
+        user_prompt = build_context_prompt(query, chunks)
+        messages = [{"role": "system", "content": GROUNDED_SYSTEM_PROMPT}]
+        if history:
+            messages.extend(history)
+        messages.append({"role": "user", "content": user_prompt})
+        return self._call_ollama_chat(messages, target_model)
+
+    def generate_general_answer(
+        self,
+        query: str,
+        model: Optional[str] = None,
+        history: Optional[List[dict]] = None,
+    ) -> LLMGenerationResult:
+        target_model = model or self.model
+        messages = [{"role": "system", "content": GENERAL_SYSTEM_PROMPT}]
+        if history:
+            messages.extend(history)
+        messages.append({"role": "user", "content": query})
+        return self._call_ollama_chat(messages, target_model)
 
 
 def get_ollama_service() -> OllamaService:
