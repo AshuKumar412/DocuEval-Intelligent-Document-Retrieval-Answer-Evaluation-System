@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-013
+Title: Annual Financial Report FY2025
+Category: Annual reports
+Version: Final
+Effective Date: 2026-02-18
+============================================================
+
+[Page 1]
+Section 13.1 – FY2025 Financial Highlights
+In Fiscal Year 2025, total revenue grew 31% to 70.8 million USD, with Enterprise Net Revenue Retention (NRR) of 118%. Gross margin reached 76.5%, Adjusted EBITDA was 16.4 million USD, and GAAP Net Income was 9.1 million USD.
+
+[Page 2]
+Section 13.2 – FY2025 Capital Allocation and Outlook
+R&D investment in FY2025 was 15.6 million USD, focused on local retrieval optimization and enterprise evaluation tooling. Year-end headcount reached 310 employees across North America, Europe, and India.

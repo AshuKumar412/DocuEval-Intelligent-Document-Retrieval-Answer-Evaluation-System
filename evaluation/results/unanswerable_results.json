@@ -1,0 +1,26 @@
+{
+  "simple": {
+    "total_unanswerable": 6,
+    "gated_insufficient_count": 1,
+    "unanswerable_gate_rate": 0.1667,
+    "avg_confidence": 0.3878
+  },
+  "semantic": {
+    "total_unanswerable": 6,
+    "gated_insufficient_count": 0,
+    "unanswerable_gate_rate": 0.0,
+    "avg_confidence": 0.4499
+  },
+  "hybrid": {
+    "total_unanswerable": 6,
+    "gated_insufficient_count": 0,
+    "unanswerable_gate_rate": 0.0,
+    "avg_confidence": 0.0161
+  },
+  "hybrid_rerank": {
+    "total_unanswerable": 6,
+    "gated_insufficient_count": 0,
+    "unanswerable_gate_rate": 0.0,
+    "avg_confidence": -6.4402
+  }
+}

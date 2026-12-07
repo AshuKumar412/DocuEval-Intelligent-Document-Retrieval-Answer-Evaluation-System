@@ -1,0 +1,5 @@
+strategy,chunking_mode,chunk_count,answerable_count,recall_at_4,precision_at_4,mrr,hit_rate_at_4,ndcg_at_4,citation_verification_rate,cited_doc_hit_rate,cited_page_hit_rate,unanswerable_gate_rate,avg_latency_ms,p50_latency_ms,p95_latency_ms
+simple,simple,18,44,0.9773,0.2727,0.9545,1.0,0.9517,1.0,1.0,0.0,0.1667,73.12,68.34,103.59
+semantic,semantic,82,44,0.9886,0.5568,0.9773,1.0,0.9726,1.0,1.0,0.0,0.0,65.44,61.49,96.18
+hybrid,semantic,82,44,0.9886,0.2784,0.9773,1.0,0.9708,1.0,1.0,0.0,0.0,67.44,67.33,78.16
+hybrid_rerank,semantic,82,44,0.9886,0.2784,1.0,1.0,0.9876,1.0,1.0,0.0,0.0,3713.44,3312.41,5198.69

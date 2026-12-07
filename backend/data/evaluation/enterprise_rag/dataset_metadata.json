@@ -1,0 +1,22 @@
+{
+  "name": "DocuEval Enterprise RAG Benchmark v1.0",
+  "version": "1.0.0",
+  "synthetic_notice": "SYNTHETIC ENTERPRISE BENCHMARK DATA \u2013 NOT REAL COMPANY DOCUMENTS",
+  "document_count": 18,
+  "question_count": 50,
+  "category_distribution": {
+    "HR and parental leave policies": 8,
+    "Employee benefits and leave": 7,
+    "Client contracts and SLAs": 8,
+    "Financial and annual reports": 8,
+    "Compliance and internal policies": 7,
+    "Multi-document reasoning": 6,
+    "Unanswerable questions": 6
+  },
+  "relevance_scale": {
+    "0": "Not relevant",
+    "1": "Partially relevant",
+    "2": "Relevant",
+    "3": "Highly relevant"
+  }
+}

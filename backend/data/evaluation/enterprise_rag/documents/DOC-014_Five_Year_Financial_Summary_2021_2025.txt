@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-014
+Title: Five-Year Financial Summary (FY2021–FY2025)
+Category: Financial reports
+Version: 1.0
+Effective Date: 2026-03-01
+============================================================
+
+[Page 1]
+Section 14.1 – Five-Year Revenue Trajectory
+Revenue over the five-year period was: FY2021: 24.0M USD, FY2022: 36.0M USD, FY2023: 42.5M USD, FY2024: 54.0M USD, FY2025: 70.8M USD. This represents a 5-year compound annual growth rate (CAGR) of 31.1%.
+
+[Page 2]
+Section 14.2 – Operating Cash Flow Summary
+Operating cash flow turned positive in FY2023 at 5.1M USD, increased to 11.2M USD in FY2024, and reached 18.0M USD in FY2025.

@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-016
+Title: SOC2 & GDPR Data Retention Standard
+Category: Compliance policies
+Version: 2.0
+Effective Date: 2026-01-20
+============================================================
+
+[Page 1]
+Section 16.1 – Data Retention Schedules
+Security and audit logs are retained in immutable storage for 7 years. Automated encrypted database backups are retained for 90 days, while temporary processing files must be purged within 24 hours.
+
+[Page 2]
+Section 16.2 – GDPR Right to Erasure
+Verified GDPR deletion requests must be fulfilled across primary databases, backups/indexes, and object storage within 30 calendar days.

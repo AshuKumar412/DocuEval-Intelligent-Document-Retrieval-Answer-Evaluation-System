@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-017
+Title: Security Incident Response & Escalation SOP
+Category: Internal procedures
+Version: 2.4
+Effective Date: 2026-02-01
+============================================================
+
+[Page 1]
+Section 17.1 – Incident Classification and Containment
+SEV-1 security incidents must be acknowledged by the on-call Security Lead within 15 minutes and isolated within 60 minutes. Regulatory breach notifications (such as GDPR Article 33) must be filed within 72 hours of confirmation.
+
+[Page 2]
+Section 17.2 – Post-Incident Review
+A blameless Root Cause Analysis (RCA) document must be completed and signed off by Engineering Leadership within 5 business days of resolution.

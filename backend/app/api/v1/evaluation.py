@@ -359,3 +359,26 @@ def get_evaluation_run_results(
     if not run:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Evaluation run not found.")
     return db.query(EvaluationResult).filter(EvaluationResult.run_id == run_id).all()
+
+
+@router.get("/enterprise-summary")
+def get_enterprise_benchmark_summary(
+    current_user: User = Depends(get_current_user),
+):
+    """Return the pre-computed 50-question enterprise RAG benchmark summary."""
+    from app.core.config import PROJECT_ROOT
+
+    results_dir = PROJECT_ROOT / "evaluation" / "results"
+    comp_path = results_dir / "strategy_comparison.json"
+    if not comp_path.exists():
+        return {"available": False, "strategies": {}, "dataset": None}
+
+    data = json.loads(comp_path.read_text(encoding="utf-8"))
+    return {
+        "available": True,
+        "generated_at": data.get("generated_at"),
+        "top_k": data.get("top_k", 4),
+        "dataset": data.get("dataset"),
+        "strategies": data.get("strategies", {}),
+        "ollama_evaluation": data.get("ollama_evaluation"),
+    }

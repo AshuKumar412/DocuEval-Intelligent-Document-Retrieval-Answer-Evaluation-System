@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-008
+Title: ApexBank Cloud Service-Level Agreement (Tier-1)
+Category: Service-level agreements
+Version: 1.2
+Effective Date: 2025-07-01
+============================================================
+
+[Page 1]
+Section 8.1 – Availability Guarantee and Support Response Times
+DocuEval Corp guarantees 99.95% monthly platform availability for ApexBank Tier-1 production workloads. Severity 1 (P1 Critical) incidents receive an initial engineering response within 15 minutes 24/7, and Severity 2 (P2 High) within 60 minutes.
+
+[Page 2]
+Section 8.2 – Service Credit Schedule
+If monthly uptime falls between 99.90% and 99.94%, ApexBank receives a 10% monthly fee credit. If monthly uptime falls below 99.90%, ApexBank receives a 25% monthly fee credit, capped at 30% of the monthly invoice.

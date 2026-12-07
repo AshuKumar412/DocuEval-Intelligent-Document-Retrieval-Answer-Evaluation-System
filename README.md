@@ -103,6 +103,9 @@ cd frontend && npm test
 - [Backup & Restore](docs/BACKUP_RESTORE.md)
 - [Live Test Report](docs/LIVE_TEST_REPORT.md)
 - [Project Progress](docs/PROJECT_PROGRESS.md)
+- [Enterprise RAG Evaluation](ENTERPRISE_RAG_EVALUATION.md)
+- [Strategy Analysis](evaluation/reports/STRATEGY_ANALYSIS.md)
+- [Resume Project Description](evaluation/reports/RESUME_PROJECT_DESCRIPTION.md)
 
 ---
 

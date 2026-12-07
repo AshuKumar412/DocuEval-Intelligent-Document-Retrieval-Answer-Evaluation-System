@@ -1,0 +1,1352 @@
+[
+  {
+    "question_id": "Q-001",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-002",
+        "section": "Section 2.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "Primary caregivers receive 18 weeks of 100% paid parental leave, and secondary caregivers receive 10 weeks of 100% paid parental leave."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-003",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-002",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-002",
+        "section": "Section 2.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "secondary caregivers receive 10 weeks of 100% paid parental leave."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-003",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-003",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-002",
+        "section": "Section 2.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "All regular full-time employees are eligible from day one of employment\u2014no 12-month waiting period is required."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-003",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-004",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-001",
+        "section": "Section 1.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "Under the 2024 policy, full-time employees with at least 12 months of continuous service were eligible for 12 weeks of paid parental leave."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-003",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-005",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-002",
+        "section": "Section 2.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "Returning parents may opt for a 4-week phased return at 80% hours with 100% base pay."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-003",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-006",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-004",
+        "section": "Section 4.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "Tuesday, Wednesday, and Thursday are designated anchor days... core collaboration hours from 10:00 AM to 3:00 PM."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-007",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-003",
+        "section": "Section 3.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "New hires undergo a 90-day probationary review period with a formal check-in at day 45 and day 90."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-008",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-004",
+        "section": "Section 4.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "Temporary international remote work is capped at 20 business days per year with prior VP and Tax approval."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-009",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-005",
+        "section": "Section 5.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "The company covers 90% of medical insurance premiums for employees and 75% for eligible dependents on the PPO Gold Plan."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-010",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-005",
+        "section": "Section 5.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "The company matches 100% of employee 401(k) contributions up to 5% of base salary with immediate vesting."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-011",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-005",
+        "section": "Section 5.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "Every employee receives a 1,200 USD annual wellness reimbursement for gym memberships, mental health apps, or fitness equipment."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-012",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-006",
+        "section": "Section 6.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "Full-time employees accrue 22 days of paid vacation per year (1.83 days/month), increasing to 27 days after 5 years of tenure."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-013",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-006",
+        "section": "Section 6.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "Up to 5 unused PTO days may roll over to the next calendar year; excess days expire on December 31."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-014",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-006",
+        "section": "Section 6.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "After 5 consecutive years of full-time service, employees earn a 4-week paid sabbatical. Each employee is granted 2,000 USD per year for conferences, certifications, and professional books."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-015",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-003",
+        "section": "Section 3.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "up to 5 days of paid bereavement leave for immediate family members and 2 days for extended family. Paid jury duty leave is granted for up to 15 business days per calendar year"
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-016",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-007",
+        "section": "Section 7.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "Invoices are payable Net 45 days; late balances accrue interest at 1.5% per month."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-017",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-007",
+        "section": "Section 7.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "Aggregate contractual liability under this MSA is capped at 12 months of fees paid prior to the claim"
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-018",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-007",
+        "section": "Section 7.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "Either party may terminate for convenience with 90 days written notice"
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-019",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-008",
+        "section": "Section 8.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "DocuEval Corp guarantees 99.95% monthly platform availability for ApexBank Tier-1... Severity 1 (P1 Critical) incidents receive an initial engineering response within 15 minutes 24/7"
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-020",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-008",
+        "section": "Section 8.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "If monthly uptime falls below 99.90%, ApexBank receives a 25% monthly fee credit, capped at 30% of the monthly invoice."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-021",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-009",
+        "section": "Section 9.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "99.99% monthly uptime guarantee... Recovery Time Objective (RTO) is 1 hour and Recovery Point Objective (RPO) is 15 minutes."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-022",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-009",
+        "section": "Section 9.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "P1 incidents for NorthStar Health require a 10-minute initial response and hourly executive updates."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-023",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-010",
+        "section": "Section 10.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "contracts exceeding 25,000 USD require VP Finance, Legal, and InfoSec sign-off."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-024",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-011",
+        "section": "Section 11.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "For Fiscal Year 2023... total annual revenue was 42.5 million USD... Adjusted EBITDA was 6.8 million USD."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-025",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-011",
+        "section": "Section 11.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "FY2023 Research & Development expenditure totaled 9.2 million USD (21.6% of revenue)"
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-026",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-012",
+        "section": "Section 12.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "For Fiscal Year 2024, total annual revenue reached 54.0 million USD (27% YoY growth), driven by Enterprise ARR of 46.2 million USD."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-027",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-012",
+        "section": "Section 12.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "Year-end cash and cash equivalents stood at 28.4 million USD with zero long-term debt."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-028",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-013",
+        "section": "Section 13.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "In Fiscal Year 2025, total revenue grew 31% to 70.8 million USD, with Enterprise Net Revenue Retention (NRR) of 118%... GAAP Net Income was 9.1 million USD."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-029",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-013",
+        "section": "Section 13.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "Year-end headcount reached 310 employees across North America, Europe, and India."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-030",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-014",
+        "section": "Section 14.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "This represents a 5-year compound annual growth rate (CAGR) of 31.1%."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-031",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-014",
+        "section": "Section 14.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "Operating cash flow turned positive in FY2023 at 5.1M USD, increased to 11.2M USD in FY2024, and reached 18.0M USD in FY2025."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-032",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-015",
+        "section": "Section 15.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "All data in transit must use TLS 1.2 or TLS 1.3, and all data at rest\u2014including document stores and vector databases\u2014must be encrypted using AES-256."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-033",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-016",
+        "section": "Section 16.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "Security and audit logs are retained in immutable storage for 7 years."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-034",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-016",
+        "section": "Section 16.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "Verified GDPR deletion requests must be fulfilled across primary databases, backups/indexes, and object storage within 30 calendar days."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-035",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-017",
+        "section": "Section 17.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "SEV-1 security incidents must be acknowledged by the on-call Security Lead within 15 minutes and isolated within 60 minutes. Regulatory breach notifications (such as GDPR Article 33) must be filed within 72 hours"
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-036",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-017",
+        "section": "Section 17.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "A blameless Root Cause Analysis (RCA) document must be completed and signed off by Engineering Leadership within 5 business days of resolution."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-037",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-018",
+        "section": "Section 18.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "Domestic daily meal per diem is capped at 75 USD per day, and international meal per diem at 95 USD per day."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-038",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-018",
+        "section": "Section 18.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "expense reports must be submitted within 30 calendar days of trip completion."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-039",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-001",
+        "section": "Section 1.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "2024 v1.0: 12 weeks after 12 months service; 2026 v2.0: 18 weeks primary from day one."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Section 2.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "2024 v1.0: 12 weeks after 12 months service; 2026 v2.0: 18 weeks primary from day one."
+      },
+      {
+        "document_id": "DOC-003",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-004",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-040",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-008",
+        "section": "Section 8.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "ApexBank 99.95% uptime & 15 min P1; NorthStar 99.99% uptime & 10 min P1."
+      },
+      {
+        "document_id": "DOC-009",
+        "section": "Section 9.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "ApexBank 99.95% uptime & 15 min P1; NorthStar 99.99% uptime & 10 min P1."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-041",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-011",
+        "section": "Section 11.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "FY2023 EBITDA 6.8M & 215 employees; FY2025 EBITDA 16.4M & 310 employees."
+      },
+      {
+        "document_id": "DOC-013",
+        "section": "Section 11.2",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "FY2023 EBITDA 6.8M & 215 employees; FY2025 EBITDA 16.4M & 310 employees."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-042",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-004",
+        "section": "Section 4.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "750 USD ergonomic home-office setup stipend... 1,200 USD annual wellness reimbursement."
+      },
+      {
+        "document_id": "DOC-005",
+        "section": "Section 5.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "750 USD ergonomic home-office setup stipend... 1,200 USD annual wellness reimbursement."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-043",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-010",
+        "section": "Section 10.1",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "Over 25k: VP Finance, Legal, InfoSec; over 50k: 3 RFP bids + SOC2 Type II; encryption: TLS 1.2/1.3 & AES-256."
+      },
+      {
+        "document_id": "DOC-015",
+        "section": "Section 10.2",
+        "page": 1,
+        "relevance_grade": 3,
+        "evidence_explanation": "Over 25k: VP Finance, Legal, InfoSec; over 50k: 3 RFP bids + SOC2 Type II; encryption: TLS 1.2/1.3 & AES-256."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-044",
+    "answerable": true,
+    "labels": [
+      {
+        "document_id": "DOC-016",
+        "section": "Section 16.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "GDPR deletion within 30 calendar days; expense reports within 30 calendar days of trip completion."
+      },
+      {
+        "document_id": "DOC-018",
+        "section": "Section 18.2",
+        "page": 2,
+        "relevance_grade": 3,
+        "evidence_explanation": "GDPR deletion within 30 calendar days; expense reports within 30 calendar days of trip completion."
+      },
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-045",
+    "answerable": false,
+    "labels": [
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-046",
+    "answerable": false,
+    "labels": [
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-047",
+    "answerable": false,
+    "labels": [
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-048",
+    "answerable": false,
+    "labels": [
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-049",
+    "answerable": false,
+    "labels": [
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  },
+  {
+    "question_id": "Q-050",
+    "answerable": false,
+    "labels": [
+      {
+        "document_id": "DOC-001",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      },
+      {
+        "document_id": "DOC-002",
+        "section": "Distractor",
+        "page": 1,
+        "relevance_grade": 0,
+        "evidence_explanation": "Does not contain the gold answer for this question."
+      }
+    ]
+  }
+]

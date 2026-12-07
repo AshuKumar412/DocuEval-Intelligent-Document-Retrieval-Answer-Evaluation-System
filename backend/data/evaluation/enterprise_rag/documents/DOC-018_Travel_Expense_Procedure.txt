@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-018
+Title: Corporate Travel & Expense Reimbursement Procedure
+Category: Internal procedures
+Version: 1.8
+Effective Date: 2026-01-01
+============================================================
+
+[Page 1]
+Section 18.1 – Meals, Lodging, and Airfare Caps
+Domestic daily meal per diem is capped at 75 USD per day, and international meal per diem at 95 USD per day. Economy class is required for flights under 6 hours; premium economy is permitted for flights of 6 hours or longer.
+
+[Page 2]
+Section 18.2 – Submission Deadlines
+Itemized receipts are required for all expenses above 25 USD, and expense reports must be submitted within 30 calendar days of trip completion.

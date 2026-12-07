@@ -1,0 +1,201 @@
+strategy,chunking_mode,question_id,category,answerable,relevant_doc_ids,retrieved_doc_ids,recall_at_4,precision_at_4,mrr,hit_rate_at_4,ndcg_at_4,citation_verification_rate,cited_doc_hit,cited_page_hit,evidence_sufficient,sufficiency_confidence,correct_unanswerable_gate,latency_ms
+simple,simple,Q-001,HR and parental leave policies,True,DOC-002,DOC-002|DOC-001|DOC-006|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7417,,92.99
+simple,simple,Q-002,HR and parental leave policies,True,DOC-002,DOC-002|DOC-001|DOC-006|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7377,,75.36
+simple,simple,Q-003,HR and parental leave policies,True,DOC-002,DOC-001|DOC-002|DOC-006|DOC-004,1.0,0.25,0.5,1.0,0.6309,1.0,True,False,True,0.7033,,67.9
+simple,simple,Q-004,HR and parental leave policies,True,DOC-001,DOC-001|DOC-002|DOC-006|DOC-004,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.8197,,69.84
+simple,simple,Q-005,HR and parental leave policies,True,DOC-002,DOC-001|DOC-002|DOC-006|DOC-004,1.0,0.25,0.5,1.0,0.6309,1.0,True,False,True,0.6398,,95.62
+simple,simple,Q-006,HR and parental leave policies,True,DOC-004,DOC-004|DOC-001|DOC-006|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6974,,88.48
+simple,simple,Q-007,HR and parental leave policies,True,DOC-003,DOC-003|DOC-001|DOC-006|DOC-017,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.5328,,65.16
+simple,simple,Q-008,HR and parental leave policies,True,DOC-004,DOC-004|DOC-006|DOC-001|DOC-018,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.5992,,44.45
+simple,simple,Q-009,Employee benefits and leave,True,DOC-005,DOC-005|DOC-006|DOC-009|DOC-001,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6174,,55.29
+simple,simple,Q-010,Employee benefits and leave,True,DOC-005,DOC-005|DOC-001|DOC-006|DOC-004,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.4276,,55.66
+simple,simple,Q-011,Employee benefits and leave,True,DOC-005,DOC-005|DOC-006|DOC-018|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.5521,,50.84
+simple,simple,Q-012,Employee benefits and leave,True,DOC-006,DOC-006|DOC-001|DOC-003|DOC-004,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7158,,50.57
+simple,simple,Q-013,Employee benefits and leave,True,DOC-006,DOC-006|DOC-016|DOC-001|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.5326,,47.43
+simple,simple,Q-014,Employee benefits and leave,True,DOC-006,DOC-006|DOC-001|DOC-005|DOC-002,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6112,,40.6
+simple,simple,Q-015,Employee benefits and leave,True,DOC-003,DOC-003|DOC-006|DOC-002|DOC-001,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.667,,47.57
+simple,simple,Q-016,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-008|DOC-009|DOC-018,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6081,,52.59
+simple,simple,Q-017,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-008|DOC-009|DOC-018,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6885,,51.29
+simple,simple,Q-018,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-008|DOC-017|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6049,,63.09
+simple,simple,Q-019,Client contracts and SLAs,True,DOC-008,DOC-008|DOC-009|DOC-007|DOC-017,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6702,,55.83
+simple,simple,Q-020,Client contracts and SLAs,True,DOC-008,DOC-008|DOC-007|DOC-009|DOC-018,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.658,,52.6
+simple,simple,Q-021,Client contracts and SLAs,True,DOC-009,DOC-009|DOC-006|DOC-008|DOC-007,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6653,,51.69
+simple,simple,Q-022,Client contracts and SLAs,True,DOC-009,DOC-009|DOC-008|DOC-017|DOC-002,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.5921,,47.65
+simple,simple,Q-023,Client contracts and SLAs,True,DOC-010,DOC-010|DOC-007|DOC-018|DOC-015,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6367,,45.48
+simple,simple,Q-024,Financial and annual reports,True,DOC-011,DOC-011|DOC-012|DOC-013|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6356,,46.71
+simple,simple,Q-025,Financial and annual reports,True,DOC-011,DOC-011|DOC-012|DOC-013|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.5117,,46.51
+simple,simple,Q-026,Financial and annual reports,True,DOC-012,DOC-012|DOC-013|DOC-011|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7594,,46.3
+simple,simple,Q-027,Financial and annual reports,True,DOC-012,DOC-012|DOC-014|DOC-013|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6352,,44.95
+simple,simple,Q-028,Financial and annual reports,True,DOC-013,DOC-013|DOC-012|DOC-014|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7142,,54.59
+simple,simple,Q-029,Financial and annual reports,True,DOC-013,DOC-013|DOC-012|DOC-011|DOC-006,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.5538,,68.34
+simple,simple,Q-030,Financial and annual reports,True,DOC-014,DOC-014|DOC-012|DOC-013|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6956,,103.38
+simple,simple,Q-031,Financial and annual reports,True,DOC-014,DOC-014|DOC-012|DOC-013|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7247,,96.48
+simple,simple,Q-032,Compliance and internal policies,True,DOC-015,DOC-015|DOC-016|DOC-017|DOC-018,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.5479,,87.04
+simple,simple,Q-033,Compliance and internal policies,True,DOC-016,DOC-016|DOC-017|DOC-007|DOC-015,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7689,,88.48
+simple,simple,Q-034,Compliance and internal policies,True,DOC-016,DOC-016|DOC-017|DOC-007|DOC-009,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.6248,,90.26
+simple,simple,Q-035,Compliance and internal policies,True,DOC-017,DOC-017|DOC-016|DOC-009|DOC-015,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.648,,101.25
+simple,simple,Q-036,Compliance and internal policies,True,DOC-017,DOC-017|DOC-009|DOC-007|DOC-016,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7034,,102.64
+simple,simple,Q-037,Compliance and internal policies,True,DOC-018,DOC-018|DOC-006|DOC-004|DOC-013,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.603,,77.57
+simple,simple,Q-038,Compliance and internal policies,True,DOC-018,DOC-018|DOC-006|DOC-007|DOC-016,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.3897,,84.09
+simple,simple,Q-039,Multi-document reasoning,True,DOC-001|DOC-002,DOC-002|DOC-001|DOC-006|DOC-005,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.701,,103.05
+simple,simple,Q-040,Multi-document reasoning,True,DOC-008|DOC-009,DOC-008|DOC-009|DOC-007|DOC-017,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.6524,,103.59
+simple,simple,Q-041,Multi-document reasoning,True,DOC-011|DOC-013,DOC-012|DOC-013|DOC-011|DOC-014,1.0,0.5,0.5,1.0,0.6934,1.0,True,False,True,0.6794,,94.91
+simple,simple,Q-042,Multi-document reasoning,True,DOC-004|DOC-005,DOC-006|DOC-005|DOC-004|DOC-011,1.0,0.5,0.5,1.0,0.6934,1.0,True,False,True,0.5445,,158.9
+simple,simple,Q-043,Multi-document reasoning,True,DOC-010|DOC-015,DOC-010|DOC-007|DOC-018|DOC-004,0.5,0.25,1.0,1.0,0.6131,1.0,True,False,True,0.6597,,120.67
+simple,simple,Q-044,Multi-document reasoning,True,DOC-016|DOC-018,DOC-016|DOC-017|DOC-007|DOC-013,0.5,0.25,1.0,1.0,0.6131,1.0,True,False,True,0.5216,,97.77
+simple,simple,Q-045,Unanswerable questions,False,,DOC-012|DOC-013|DOC-011|DOC-014,,,,,,1.0,False,False,False,0.2347,True,83.07
+simple,simple,Q-046,Unanswerable questions,False,,DOC-013|DOC-005|DOC-011|DOC-006,,,,,,1.0,False,False,True,0.2914,False,67.92
+simple,simple,Q-047,Unanswerable questions,False,,DOC-011|DOC-013|DOC-014|DOC-012,,,,,,1.0,False,False,True,0.5339,False,75.92
+simple,simple,Q-048,Unanswerable questions,False,,DOC-002|DOC-001|DOC-006|DOC-003,,,,,,1.0,False,False,True,0.4151,False,87.27
+simple,simple,Q-049,Unanswerable questions,False,,DOC-009|DOC-007|DOC-008|DOC-017,,,,,,1.0,False,False,True,0.4801,False,75.44
+simple,simple,Q-050,Unanswerable questions,False,,DOC-015|DOC-010|DOC-004|DOC-005,,,,,,1.0,False,False,True,0.3717,False,81.06
+semantic,semantic,Q-001,HR and parental leave policies,True,DOC-002,DOC-002|DOC-001|DOC-002|DOC-002,1.0,0.75,1.0,1.0,1.0,1.0,True,False,True,0.8647,,88.6
+semantic,semantic,Q-002,HR and parental leave policies,True,DOC-002,DOC-002|DOC-001|DOC-002|DOC-002,1.0,0.75,1.0,1.0,1.0,1.0,True,False,True,0.8833,,82.09
+semantic,semantic,Q-003,HR and parental leave policies,True,DOC-002,DOC-001|DOC-002|DOC-002|DOC-002,1.0,0.75,0.5,1.0,0.6309,1.0,True,False,True,0.7416,,80.91
+semantic,semantic,Q-004,HR and parental leave policies,True,DOC-001,DOC-001|DOC-002|DOC-002|DOC-002,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.8205,,71.02
+semantic,semantic,Q-005,HR and parental leave policies,True,DOC-002,DOC-002|DOC-002|DOC-001|DOC-002,1.0,0.75,1.0,1.0,1.0,1.0,True,False,True,0.6883,,71.98
+semantic,semantic,Q-006,HR and parental leave policies,True,DOC-004,DOC-004|DOC-003|DOC-002|DOC-001,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.8591,,77.16
+semantic,semantic,Q-007,HR and parental leave policies,True,DOC-003,DOC-003|DOC-003|DOC-001|DOC-006,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.7659,,69.42
+semantic,semantic,Q-008,HR and parental leave policies,True,DOC-004,DOC-004|DOC-004|DOC-006|DOC-007,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.8215,,64.19
+semantic,semantic,Q-009,Employee benefits and leave,True,DOC-005,DOC-005|DOC-005|DOC-006|DOC-005,1.0,0.75,1.0,1.0,1.0,1.0,True,False,True,0.8506,,75.0
+semantic,semantic,Q-010,Employee benefits and leave,True,DOC-005,DOC-005|DOC-006|DOC-005|DOC-004,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.6756,,73.27
+semantic,semantic,Q-011,Employee benefits and leave,True,DOC-005,DOC-005|DOC-006|DOC-005|DOC-006,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.7723,,86.29
+semantic,semantic,Q-012,Employee benefits and leave,True,DOC-006,DOC-006|DOC-006|DOC-006|DOC-006,1.0,1.0,1.0,1.0,1.0,1.0,True,False,True,0.8205,,79.88
+semantic,semantic,Q-013,Employee benefits and leave,True,DOC-006,DOC-006|DOC-006|DOC-007|DOC-004,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.8599,,70.46
+semantic,semantic,Q-014,Employee benefits and leave,True,DOC-006,DOC-006|DOC-006|DOC-011|DOC-005,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.7709,,79.84
+semantic,semantic,Q-015,Employee benefits and leave,True,DOC-003,DOC-003|DOC-006|DOC-001|DOC-002,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.8089,,91.06
+semantic,semantic,Q-016,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-007|DOC-008|DOC-008,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.6855,,76.39
+semantic,semantic,Q-017,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-007|DOC-008|DOC-009,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.7697,,63.29
+semantic,semantic,Q-018,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-007|DOC-017|DOC-001,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.5982,,91.14
+semantic,semantic,Q-019,Client contracts and SLAs,True,DOC-008,DOC-008|DOC-009|DOC-008|DOC-008,1.0,0.75,1.0,1.0,1.0,1.0,True,False,True,0.7113,,99.99
+semantic,semantic,Q-020,Client contracts and SLAs,True,DOC-008,DOC-008|DOC-009|DOC-008|DOC-007,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.8306,,98.34
+semantic,semantic,Q-021,Client contracts and SLAs,True,DOC-009,DOC-009|DOC-009|DOC-008|DOC-009,1.0,0.75,1.0,1.0,1.0,1.0,True,False,True,0.6497,,96.18
+semantic,semantic,Q-022,Client contracts and SLAs,True,DOC-009,DOC-009|DOC-008|DOC-009|DOC-009,1.0,0.75,1.0,1.0,1.0,1.0,True,False,True,0.7802,,79.91
+semantic,semantic,Q-023,Client contracts and SLAs,True,DOC-010,DOC-010|DOC-010|DOC-007|DOC-006,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.69,,65.01
+semantic,semantic,Q-024,Financial and annual reports,True,DOC-011,DOC-011|DOC-011|DOC-014|DOC-013,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.656,,58.71
+semantic,semantic,Q-025,Financial and annual reports,True,DOC-011,DOC-011|DOC-013|DOC-013|DOC-011,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.6761,,63.17
+semantic,semantic,Q-026,Financial and annual reports,True,DOC-012,DOC-012|DOC-013|DOC-011|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.8475,,58.41
+semantic,semantic,Q-027,Financial and annual reports,True,DOC-012,DOC-012|DOC-014|DOC-011|DOC-013,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7248,,54.31
+semantic,semantic,Q-028,Financial and annual reports,True,DOC-013,DOC-013|DOC-012|DOC-014|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.8416,,54.95
+semantic,semantic,Q-029,Financial and annual reports,True,DOC-013,DOC-012|DOC-013|DOC-014|DOC-011,1.0,0.25,0.5,1.0,0.6309,1.0,True,False,True,0.7286,,50.89
+semantic,semantic,Q-030,Financial and annual reports,True,DOC-014,DOC-014|DOC-013|DOC-011|DOC-012,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7894,,46.98
+semantic,semantic,Q-031,Financial and annual reports,True,DOC-014,DOC-014|DOC-012|DOC-013|DOC-014,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.7771,,48.68
+semantic,semantic,Q-032,Compliance and internal policies,True,DOC-015,DOC-015|DOC-015|DOC-016|DOC-015,1.0,0.75,1.0,1.0,1.0,1.0,True,False,True,0.6648,,47.07
+semantic,semantic,Q-033,Compliance and internal policies,True,DOC-016,DOC-016|DOC-016|DOC-016|DOC-017,1.0,0.75,1.0,1.0,1.0,1.0,True,False,True,0.7113,,46.42
+semantic,semantic,Q-034,Compliance and internal policies,True,DOC-016,DOC-016|DOC-017|DOC-006|DOC-016,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.807,,50.12
+semantic,semantic,Q-035,Compliance and internal policies,True,DOC-017,DOC-017|DOC-017|DOC-008|DOC-009,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.6912,,52.43
+semantic,semantic,Q-036,Compliance and internal policies,True,DOC-017,DOC-017|DOC-017|DOC-007|DOC-017,1.0,0.75,1.0,1.0,1.0,1.0,True,False,True,0.7372,,47.42
+semantic,semantic,Q-037,Compliance and internal policies,True,DOC-018,DOC-018|DOC-004|DOC-018|DOC-014,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.7514,,42.21
+semantic,semantic,Q-038,Compliance and internal policies,True,DOC-018,DOC-018|DOC-001|DOC-004|DOC-017,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7499,,42.68
+semantic,semantic,Q-039,Multi-document reasoning,True,DOC-001|DOC-002,DOC-002|DOC-002|DOC-001|DOC-002,1.0,1.0,1.0,1.0,1.0,1.0,True,False,True,0.7235,,47.6
+semantic,semantic,Q-040,Multi-document reasoning,True,DOC-008|DOC-009,DOC-009|DOC-008|DOC-009|DOC-008,1.0,1.0,1.0,1.0,1.0,1.0,True,False,True,0.648,,46.05
+semantic,semantic,Q-041,Multi-document reasoning,True,DOC-011|DOC-013,DOC-013|DOC-012|DOC-011|DOC-012,1.0,0.5,1.0,1.0,0.9197,1.0,True,False,True,0.6048,,48.76
+semantic,semantic,Q-042,Multi-document reasoning,True,DOC-004|DOC-005,DOC-004|DOC-005|DOC-011|DOC-006,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.6384,,73.45
+semantic,semantic,Q-043,Multi-document reasoning,True,DOC-010|DOC-015,DOC-010|DOC-010|DOC-010|DOC-007,0.5,0.75,1.0,1.0,0.6131,1.0,True,False,True,0.6383,,61.49
+semantic,semantic,Q-044,Multi-document reasoning,True,DOC-016|DOC-018,DOC-016|DOC-018|DOC-017|DOC-016,1.0,0.75,1.0,1.0,1.0,1.0,True,False,True,0.5926,,60.74
+semantic,semantic,Q-045,Unanswerable questions,False,,DOC-013|DOC-011|DOC-007|DOC-008,,,,,,1.0,False,False,True,0.3038,False,59.17
+semantic,semantic,Q-046,Unanswerable questions,False,,DOC-006|DOC-004|DOC-012|DOC-013,,,,,,1.0,False,False,True,0.3435,False,56.9
+semantic,semantic,Q-047,Unanswerable questions,False,,DOC-011|DOC-014|DOC-013|DOC-012,,,,,,1.0,False,False,True,0.696,False,47.67
+semantic,semantic,Q-048,Unanswerable questions,False,,DOC-002|DOC-002|DOC-002|DOC-002,,,,,,1.0,False,False,True,0.4558,False,57.01
+semantic,semantic,Q-049,Unanswerable questions,False,,DOC-009|DOC-008|DOC-007|DOC-007,,,,,,1.0,False,False,True,0.5887,False,59.39
+semantic,semantic,Q-050,Unanswerable questions,False,,DOC-004|DOC-007|DOC-015|DOC-006,,,,,,1.0,False,False,True,0.3115,False,57.76
+hybrid,semantic,Q-001,HR and parental leave policies,True,DOC-002,DOC-002|DOC-001|DOC-006|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,74.73
+hybrid,semantic,Q-002,HR and parental leave policies,True,DOC-002,DOC-002|DOC-001|DOC-006|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,70.03
+hybrid,semantic,Q-003,HR and parental leave policies,True,DOC-002,DOC-001|DOC-002|DOC-006|DOC-003,1.0,0.25,0.5,1.0,0.6309,1.0,True,False,True,0.0163,,69.68
+hybrid,semantic,Q-004,HR and parental leave policies,True,DOC-001,DOC-001|DOC-002|DOC-006|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,72.27
+hybrid,semantic,Q-005,HR and parental leave policies,True,DOC-002,DOC-001|DOC-002|DOC-006|DOC-004,1.0,0.25,0.5,1.0,0.6309,1.0,True,False,True,0.0163,,77.04
+hybrid,semantic,Q-006,HR and parental leave policies,True,DOC-004,DOC-004|DOC-003|DOC-006|DOC-001,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,74.05
+hybrid,semantic,Q-007,HR and parental leave policies,True,DOC-003,DOC-003|DOC-006|DOC-017|DOC-007,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,88.0
+hybrid,semantic,Q-008,HR and parental leave policies,True,DOC-004,DOC-004|DOC-006|DOC-018|DOC-001,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,69.29
+hybrid,semantic,Q-009,Employee benefits and leave,True,DOC-005,DOC-005|DOC-006|DOC-001|DOC-018,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,78.16
+hybrid,semantic,Q-010,Employee benefits and leave,True,DOC-005,DOC-005|DOC-001|DOC-006|DOC-004,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,69.2
+hybrid,semantic,Q-011,Employee benefits and leave,True,DOC-005,DOC-005|DOC-006|DOC-018|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,67.33
+hybrid,semantic,Q-012,Employee benefits and leave,True,DOC-006,DOC-006|DOC-001|DOC-003|DOC-007,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,85.11
+hybrid,semantic,Q-013,Employee benefits and leave,True,DOC-006,DOC-006|DOC-016|DOC-001|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,64.53
+hybrid,semantic,Q-014,Employee benefits and leave,True,DOC-006,DOC-006|DOC-005|DOC-003|DOC-004,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,56.83
+hybrid,semantic,Q-015,Employee benefits and leave,True,DOC-003,DOC-003|DOC-006|DOC-002|DOC-001,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,60.61
+hybrid,semantic,Q-016,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-008|DOC-009|DOC-016,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,57.59
+hybrid,semantic,Q-017,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-008|DOC-013|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,61.76
+hybrid,semantic,Q-018,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-008|DOC-001|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,59.31
+hybrid,semantic,Q-019,Client contracts and SLAs,True,DOC-008,DOC-008|DOC-009|DOC-007|DOC-017,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,63.46
+hybrid,semantic,Q-020,Client contracts and SLAs,True,DOC-008,DOC-008|DOC-007|DOC-009|DOC-006,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,70.54
+hybrid,semantic,Q-021,Client contracts and SLAs,True,DOC-009,DOC-009|DOC-008|DOC-005|DOC-007,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,73.13
+hybrid,semantic,Q-022,Client contracts and SLAs,True,DOC-009,DOC-009|DOC-008|DOC-017|DOC-006,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,67.9
+hybrid,semantic,Q-023,Client contracts and SLAs,True,DOC-010,DOC-010|DOC-007|DOC-018|DOC-008,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,66.47
+hybrid,semantic,Q-024,Financial and annual reports,True,DOC-011,DOC-011|DOC-012|DOC-013|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,77.98
+hybrid,semantic,Q-025,Financial and annual reports,True,DOC-011,DOC-011|DOC-013|DOC-014|DOC-005,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,62.76
+hybrid,semantic,Q-026,Financial and annual reports,True,DOC-012,DOC-012|DOC-013|DOC-014|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,61.82
+hybrid,semantic,Q-027,Financial and annual reports,True,DOC-012,DOC-012|DOC-014|DOC-013|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,59.76
+hybrid,semantic,Q-028,Financial and annual reports,True,DOC-013,DOC-013|DOC-014|DOC-012|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,59.55
+hybrid,semantic,Q-029,Financial and annual reports,True,DOC-013,DOC-013|DOC-012|DOC-014|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,49.54
+hybrid,semantic,Q-030,Financial and annual reports,True,DOC-014,DOC-014|DOC-013|DOC-012|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,56.82
+hybrid,semantic,Q-031,Financial and annual reports,True,DOC-014,DOC-014|DOC-012|DOC-013|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,68.71
+hybrid,semantic,Q-032,Compliance and internal policies,True,DOC-015,DOC-015|DOC-016|DOC-017|DOC-001,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,72.29
+hybrid,semantic,Q-033,Compliance and internal policies,True,DOC-016,DOC-016|DOC-017|DOC-015|DOC-010,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,65.91
+hybrid,semantic,Q-034,Compliance and internal policies,True,DOC-016,DOC-016|DOC-017|DOC-004|DOC-018,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,59.04
+hybrid,semantic,Q-035,Compliance and internal policies,True,DOC-017,DOC-017|DOC-016|DOC-007|DOC-015,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,65.75
+hybrid,semantic,Q-036,Compliance and internal policies,True,DOC-017,DOC-017|DOC-016|DOC-009|DOC-007,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,65.22
+hybrid,semantic,Q-037,Compliance and internal policies,True,DOC-018,DOC-018|DOC-004|DOC-006|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,76.77
+hybrid,semantic,Q-038,Compliance and internal policies,True,DOC-018,DOC-018|DOC-006|DOC-016|DOC-017,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.0164,,64.17
+hybrid,semantic,Q-039,Multi-document reasoning,True,DOC-001|DOC-002,DOC-002|DOC-001|DOC-006|DOC-003,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.0163,,65.0
+hybrid,semantic,Q-040,Multi-document reasoning,True,DOC-008|DOC-009,DOC-008|DOC-009|DOC-007|DOC-017,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.0163,,62.29
+hybrid,semantic,Q-041,Multi-document reasoning,True,DOC-011|DOC-013,DOC-013|DOC-012|DOC-011|DOC-014,1.0,0.5,1.0,1.0,0.9197,1.0,True,False,True,0.0163,,70.33
+hybrid,semantic,Q-042,Multi-document reasoning,True,DOC-004|DOC-005,DOC-004|DOC-005|DOC-006|DOC-013,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,0.0161,,75.28
+hybrid,semantic,Q-043,Multi-document reasoning,True,DOC-010|DOC-015,DOC-010|DOC-018|DOC-007|DOC-004,0.5,0.25,1.0,1.0,0.6131,1.0,True,False,True,0.0164,,68.58
+hybrid,semantic,Q-044,Multi-document reasoning,True,DOC-016|DOC-018,DOC-016|DOC-017|DOC-018|DOC-007,1.0,0.5,1.0,1.0,0.9197,1.0,True,False,True,0.0163,,62.16
+hybrid,semantic,Q-045,Unanswerable questions,False,,DOC-007|DOC-017|DOC-012|DOC-014,,,,,,1.0,False,False,True,0.0154,False,62.46
+hybrid,semantic,Q-046,Unanswerable questions,False,,DOC-005|DOC-013|DOC-006|DOC-004,,,,,,1.0,False,False,True,0.0161,False,70.46
+hybrid,semantic,Q-047,Unanswerable questions,False,,DOC-011|DOC-013|DOC-012|DOC-014,,,,,,1.0,False,False,True,0.0164,False,74.41
+hybrid,semantic,Q-048,Unanswerable questions,False,,DOC-002|DOC-001|DOC-003|DOC-006,,,,,,1.0,False,False,True,0.0161,False,70.23
+hybrid,semantic,Q-049,Unanswerable questions,False,,DOC-009|DOC-007|DOC-008|DOC-001,,,,,,1.0,False,False,True,0.0164,False,67.33
+hybrid,semantic,Q-050,Unanswerable questions,False,,DOC-015|DOC-005|DOC-007|DOC-008,,,,,,1.0,False,False,True,0.0164,False,60.39
+hybrid_rerank,semantic,Q-001,HR and parental leave policies,True,DOC-002,DOC-002|DOC-001|DOC-003|DOC-006,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,8.1861,,4706.05
+hybrid_rerank,semantic,Q-002,HR and parental leave policies,True,DOC-002,DOC-002|DOC-001|DOC-003|DOC-006,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,8.2991,,3588.88
+hybrid_rerank,semantic,Q-003,HR and parental leave policies,True,DOC-002,DOC-002|DOC-001|DOC-003|DOC-006,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,6.1559,,3482.74
+hybrid_rerank,semantic,Q-004,HR and parental leave policies,True,DOC-001,DOC-001|DOC-002|DOC-006|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,7.4215,,3301.43
+hybrid_rerank,semantic,Q-005,HR and parental leave policies,True,DOC-002,DOC-002|DOC-001|DOC-003|DOC-004,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,3.7863,,3136.15
+hybrid_rerank,semantic,Q-006,HR and parental leave policies,True,DOC-004,DOC-004|DOC-003|DOC-001|DOC-006,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,7.5439,,3291.76
+hybrid_rerank,semantic,Q-007,HR and parental leave policies,True,DOC-003,DOC-003|DOC-002|DOC-006|DOC-004,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,7.7481,,3072.96
+hybrid_rerank,semantic,Q-008,HR and parental leave policies,True,DOC-004,DOC-004|DOC-006|DOC-018|DOC-016,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,2.1923,,3434.9
+hybrid_rerank,semantic,Q-009,Employee benefits and leave,True,DOC-005,DOC-005|DOC-013|DOC-009|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,6.7534,,3371.5
+hybrid_rerank,semantic,Q-010,Employee benefits and leave,True,DOC-005,DOC-005|DOC-001|DOC-006|DOC-002,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,-1.563,,3243.31
+hybrid_rerank,semantic,Q-011,Employee benefits and leave,True,DOC-005,DOC-005|DOC-006|DOC-018|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,2.478,,3090.49
+hybrid_rerank,semantic,Q-012,Employee benefits and leave,True,DOC-006,DOC-006|DOC-001|DOC-002|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,6.0656,,3239.55
+hybrid_rerank,semantic,Q-013,Employee benefits and leave,True,DOC-006,DOC-006|DOC-016|DOC-001|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,5.4028,,3094.93
+hybrid_rerank,semantic,Q-014,Employee benefits and leave,True,DOC-006,DOC-006|DOC-005|DOC-003|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.1152,,3133.78
+hybrid_rerank,semantic,Q-015,Employee benefits and leave,True,DOC-003,DOC-003|DOC-006|DOC-001|DOC-002,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,4.7298,,3250.25
+hybrid_rerank,semantic,Q-016,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-008|DOC-009|DOC-002,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,5.1457,,3312.41
+hybrid_rerank,semantic,Q-017,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-008|DOC-010|DOC-009,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,3.5756,,3135.61
+hybrid_rerank,semantic,Q-018,Client contracts and SLAs,True,DOC-007,DOC-007|DOC-008|DOC-016|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,-0.1411,,3251.67
+hybrid_rerank,semantic,Q-019,Client contracts and SLAs,True,DOC-008,DOC-008|DOC-009|DOC-007|DOC-017,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,5.6567,,3154.27
+hybrid_rerank,semantic,Q-020,Client contracts and SLAs,True,DOC-008,DOC-008|DOC-007|DOC-009|DOC-002,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,5.3872,,2982.72
+hybrid_rerank,semantic,Q-021,Client contracts and SLAs,True,DOC-009,DOC-009|DOC-008|DOC-006|DOC-005,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,5.794,,3457.75
+hybrid_rerank,semantic,Q-022,Client contracts and SLAs,True,DOC-009,DOC-009|DOC-008|DOC-017|DOC-007,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,3.405,,3228.32
+hybrid_rerank,semantic,Q-023,Client contracts and SLAs,True,DOC-010,DOC-010|DOC-018|DOC-012|DOC-013,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,7.4098,,3161.94
+hybrid_rerank,semantic,Q-024,Financial and annual reports,True,DOC-011,DOC-011|DOC-012|DOC-013|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,6.1802,,3221.06
+hybrid_rerank,semantic,Q-025,Financial and annual reports,True,DOC-011,DOC-011|DOC-012|DOC-013|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,3.5518,,3724.53
+hybrid_rerank,semantic,Q-026,Financial and annual reports,True,DOC-012,DOC-012|DOC-013|DOC-011|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,6.9268,,3336.59
+hybrid_rerank,semantic,Q-027,Financial and annual reports,True,DOC-012,DOC-012|DOC-014|DOC-011|DOC-013,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.7266,,3368.37
+hybrid_rerank,semantic,Q-028,Financial and annual reports,True,DOC-013,DOC-013|DOC-012|DOC-011|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,6.6781,,3465.92
+hybrid_rerank,semantic,Q-029,Financial and annual reports,True,DOC-013,DOC-013|DOC-012|DOC-011|DOC-014,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,-0.319,,3555.97
+hybrid_rerank,semantic,Q-030,Financial and annual reports,True,DOC-014,DOC-014|DOC-013|DOC-011|DOC-012,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,6.0282,,3115.88
+hybrid_rerank,semantic,Q-031,Financial and annual reports,True,DOC-014,DOC-014|DOC-013|DOC-012|DOC-011,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,5.664,,2842.31
+hybrid_rerank,semantic,Q-032,Compliance and internal policies,True,DOC-015,DOC-015|DOC-016|DOC-017|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,3.8078,,12779.41
+hybrid_rerank,semantic,Q-033,Compliance and internal policies,True,DOC-016,DOC-016|DOC-017|DOC-003|DOC-013,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,8.5848,,3623.08
+hybrid_rerank,semantic,Q-034,Compliance and internal policies,True,DOC-016,DOC-016|DOC-017|DOC-001|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,5.4292,,3352.24
+hybrid_rerank,semantic,Q-035,Compliance and internal policies,True,DOC-017,DOC-017|DOC-015|DOC-008|DOC-016,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,3.7133,,3387.29
+hybrid_rerank,semantic,Q-036,Compliance and internal policies,True,DOC-017,DOC-017|DOC-016|DOC-004|DOC-003,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,4.9669,,3024.61
+hybrid_rerank,semantic,Q-037,Compliance and internal policies,True,DOC-018,DOC-018|DOC-004|DOC-017|DOC-001,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,7.0275,,3323.72
+hybrid_rerank,semantic,Q-038,Compliance and internal policies,True,DOC-018,DOC-018|DOC-017|DOC-016|DOC-006,1.0,0.25,1.0,1.0,1.0,1.0,True,False,True,0.1389,,4631.3
+hybrid_rerank,semantic,Q-039,Multi-document reasoning,True,DOC-001|DOC-002,DOC-002|DOC-001|DOC-003|DOC-004,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,4.819,,5198.69
+hybrid_rerank,semantic,Q-040,Multi-document reasoning,True,DOC-008|DOC-009,DOC-009|DOC-008|DOC-007|DOC-017,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,2.0588,,5737.27
+hybrid_rerank,semantic,Q-041,Multi-document reasoning,True,DOC-011|DOC-013,DOC-013|DOC-012|DOC-011|DOC-014,1.0,0.5,1.0,1.0,0.9197,1.0,True,False,True,4.2847,,4667.84
+hybrid_rerank,semantic,Q-042,Multi-document reasoning,True,DOC-004|DOC-005,DOC-005|DOC-006|DOC-004|DOC-012,1.0,0.5,1.0,1.0,0.9197,1.0,True,False,True,-3.8853,,4656.98
+hybrid_rerank,semantic,Q-043,Multi-document reasoning,True,DOC-010|DOC-015,DOC-010|DOC-012|DOC-013|DOC-011,0.5,0.25,1.0,1.0,0.6131,1.0,True,False,True,2.1138,,4866.52
+hybrid_rerank,semantic,Q-044,Multi-document reasoning,True,DOC-016|DOC-018,DOC-016|DOC-018|DOC-017|DOC-013,1.0,0.5,1.0,1.0,1.0,1.0,True,False,True,-3.0308,,4670.02
+hybrid_rerank,semantic,Q-045,Unanswerable questions,False,,DOC-011|DOC-012|DOC-014|DOC-013,,,,,,1.0,False,False,True,-9.9488,False,3477.41
+hybrid_rerank,semantic,Q-046,Unanswerable questions,False,,DOC-005|DOC-011|DOC-013|DOC-012,,,,,,1.0,False,False,True,-10.958,False,3056.44
+hybrid_rerank,semantic,Q-047,Unanswerable questions,False,,DOC-012|DOC-011|DOC-013|DOC-014,,,,,,1.0,False,False,True,3.1118,False,2934.58
+hybrid_rerank,semantic,Q-048,Unanswerable questions,False,,DOC-002|DOC-001|DOC-003|DOC-006,,,,,,1.0,False,False,True,-8.9672,False,3422.41
+hybrid_rerank,semantic,Q-049,Unanswerable questions,False,,DOC-009|DOC-008|DOC-007|DOC-015,,,,,,1.0,False,False,True,-1.8971,False,3063.12
+hybrid_rerank,semantic,Q-050,Unanswerable questions,False,,DOC-015|DOC-007|DOC-005|DOC-010,,,,,,1.0,False,False,True,-9.9822,False,3044.94

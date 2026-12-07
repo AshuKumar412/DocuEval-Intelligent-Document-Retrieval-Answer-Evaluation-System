@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-007
+Title: ApexBank Master Services Agreement
+Category: Client contracts
+Version: 1.4
+Effective Date: 2025-07-01
+============================================================
+
+[Page 1]
+Section 7.1 – Term, Fees, and Payment Terms
+This Master Services Agreement between DocuEval Corp and ApexBank N.A. has an initial 36-month term starting July 1, 2025. Invoices are payable Net 45 days; late balances accrue interest at 1.5% per month.
+
+[Page 2]
+Section 7.2 – Liability Cap and Termination
+Aggregate contractual liability under this MSA is capped at 12 months of fees paid prior to the claim, except for confidentiality or IP breaches. Either party may terminate for convenience with 90 days written notice, or for uncured material breach after a 30-day cure period.

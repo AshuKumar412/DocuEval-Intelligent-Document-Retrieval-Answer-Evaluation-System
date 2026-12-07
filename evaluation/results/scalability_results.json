@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-07T02:43:30.041627+00:00",
+  "mode": "mock",
+  "results": [
+    {
+      "doc_count": 100,
+      "chunk_count": 100,
+      "mode": "mock",
+      "ingest_total_seconds": 1.086,
+      "docs_per_second": 92.08,
+      "storage_mb": 1.582,
+      "query_count": 20,
+      "avg_query_ms": 82.16,
+      "p50_query_ms": 71.96,
+      "p95_query_ms": 127.16
+    },
+    {
+      "doc_count": 1000,
+      "chunk_count": 1000,
+      "mode": "mock",
+      "ingest_total_seconds": 9.182,
+      "docs_per_second": 108.91,
+      "storage_mb": 9.474,
+      "query_count": 20,
+      "avg_query_ms": 199.24,
+      "p50_query_ms": 184.6,
+      "p95_query_ms": 249.54
+    }
+  ]
+}

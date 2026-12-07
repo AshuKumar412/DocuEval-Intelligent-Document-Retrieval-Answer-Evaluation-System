@@ -5,15 +5,14 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
-  workflow_dispatch:
 
 jobs:
   backend-tests-and-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     defaults:
       run:
         working-directory: backend
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -30,44 +29,43 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run backend unit and integration tests
+      - name: Run backend pytest suite
         env:
           USE_MOCK_EMBEDDINGS: "true"
-        run: python -m pytest -v --tb=short --junitxml=pytest-report.xml
-
-      - name: Annotate test failures
-        if: failure()
         run: |
-          python -c "
-          import xml.etree.ElementTree as ET, pathlib
-          p = pathlib.Path('pytest-report.xml')
-          if p.exists():
-              root = ET.parse(p).getroot()
-              for tc in root.iter('testcase'):
-                  for fail in list(tc.findall('failure')) + list(tc.findall('error')):
-                      msg = (fail.get('message','') + ' | ' + (fail.text or '')).replace('\n', ' ')[:500]
-                      print(f'::error title={tc.attrib.get(\"classname\")}.{tc.attrib.get(\"name\")}::{msg}')
-          "
+          pytest -v --tb=short --junitxml=pytest-report.xml
 
-      - name: Run deterministic retrieval regression evaluation
+      - name: Validate 50-question enterprise benchmark dataset
+        run: |
+          python -m app.evaluation.benchmark_validator
+
+      - name: Run deterministic RAG regression evaluation
         env:
           USE_MOCK_EMBEDDINGS: "true"
-        run: python -m app.evaluation.ci_regression
+        run: |
+          python -m app.evaluation.ci_regression
 
-      - name: Upload backend test report
+      - name: Run 50-question 4-strategy enterprise benchmark (CI mode)
+        env:
+          USE_MOCK_EMBEDDINGS: "true"
+        run: |
+          python -m app.evaluation.enterprise_benchmark --mock --enforce-thresholds --min-recall 0.80 --min-mrr 0.80 --min-ndcg 0.75 --results-dir /tmp/ci_enterprise_results
+
+      - name: Upload backend test & benchmark reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: backend-pytest-report
-          path: backend/pytest-report.xml
-          if-no-files-found: ignore
+          name: backend-eval-report
+          path: |
+            backend/pytest-report.xml
+            /tmp/ci_enterprise_results/
 
   frontend-tests-and-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     defaults:
       run:
         working-directory: frontend
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -80,8 +78,8 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci || npm install
 
-      - name: Run Vitest suite
+      - name: Run frontend unit tests
         run: npm test
 
-      - name: Build production bundle
+      - name: Build frontend production bundle
         run: npm run build

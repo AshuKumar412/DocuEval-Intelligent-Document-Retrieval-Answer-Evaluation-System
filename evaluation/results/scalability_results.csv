@@ -1,0 +1,3 @@
+doc_count,chunk_count,mode,ingest_total_seconds,docs_per_second,storage_mb,query_count,avg_query_ms,p50_query_ms,p95_query_ms
+100,100,mock,1.086,92.08,1.582,20,82.16,71.96,127.16
+1000,1000,mock,9.182,108.91,9.474,20,199.24,184.6,249.54

@@ -1,0 +1,199 @@
+{
+  "status": "PARTIAL",
+  "model": "llama3.2:3b",
+  "evaluated_count": 14,
+  "succeeded_count": 10,
+  "avg_fact_coverage": 1.0,
+  "avg_token_f1": 0.3896,
+  "avg_faithfulness": 0.5593,
+  "unanswerable_abstention_rate": 1.0,
+  "avg_latency_ms": 90489.38,
+  "results": [
+    {
+      "question_id": "Q-001",
+      "category": "HR and parental leave policies",
+      "status": "BLOCKED",
+      "error": "Ollama request timed out after 120s for model 'llama3.2:3b'.",
+      "answer": "",
+      "latency_ms": 122913.37,
+      "metrics": null
+    },
+    {
+      "question_id": "Q-002",
+      "category": "HR and parental leave policies",
+      "status": "OK",
+      "answer": "LLMGenerationResult(answer='According to [Source 1], Section 2.1 \u2013 Current Paid Parental Leave Entitlement (2026), secondary caregivers receive 10 weeks of 100% paid parental leave in 2026.', model_used='llama3.2:3b', latency_ms=45926.22)",
+      "latency_ms": 46188.74,
+      "metrics": {
+        "answerable": true,
+        "abstained": false,
+        "correct_abstention": null,
+        "fact_coverage": 1.0,
+        "token_f1": 0.5,
+        "faithfulness": 0.5769
+      }
+    },
+    {
+      "question_id": "Q-009",
+      "category": "Employee benefits and leave",
+      "status": "BLOCKED",
+      "error": "Ollama request timed out after 120s for model 'llama3.2:3b'.",
+      "answer": "",
+      "latency_ms": 127249.15,
+      "metrics": null
+    },
+    {
+      "question_id": "Q-010",
+      "category": "Employee benefits and leave",
+      "status": "BLOCKED",
+      "error": "Ollama request timed out after 120s for model 'llama3.2:3b'.",
+      "answer": "",
+      "latency_ms": 129056.15,
+      "metrics": null
+    },
+    {
+      "question_id": "Q-016",
+      "category": "Client contracts and SLAs",
+      "status": "OK",
+      "answer": "LLMGenerationResult(answer='According to the ApexBank Master Services Agreement, the payment terms are as follows:\\n\\n* Invoices are payable Net 45 days.\\n* Late balances accrue interest at 1.5% per month.\\n\\n[Source 1: DOC-007_ApexBank_MSA_Contract.txt, Page 1: Section 7.1 \u2013 Term, Fees, and Payment Terms]', model_used='llama3.2:3b', latency_ms=122017.45)",
+      "latency_ms": 122963.53,
+      "metrics": {
+        "answerable": true,
+        "abstained": false,
+        "correct_abstention": null,
+        "fact_coverage": 1.0,
+        "token_f1": 0.4194,
+        "faithfulness": 0.625
+      }
+    },
+    {
+      "question_id": "Q-017",
+      "category": "Client contracts and SLAs",
+      "status": "OK",
+      "answer": "LLMGenerationResult(answer='According to Section 7.2 of the ApexBank Master Services Agreement (DOC-007), the aggregate contractual liability under this MSA is capped at 12 months of fees paid prior to the claim, except for confidentiality or IP breaches. \\n\\n[Source 1: DOC-007, Section 7.2]', model_used='llama3.2:3b', latency_ms=76467.85)",
+      "latency_ms": 76590.53,
+      "metrics": {
+        "answerable": true,
+        "abstained": false,
+        "correct_abstention": null,
+        "fact_coverage": 1.0,
+        "token_f1": 0.4615,
+        "faithfulness": 0.6571
+      }
+    },
+    {
+      "question_id": "Q-024",
+      "category": "Financial and annual reports",
+      "status": "OK",
+      "answer": "LLMGenerationResult(answer='According to [Source 1], Section 11.1 \u2013 FY2023 Revenue and Profitability, the total annual revenue for Fiscal Year 2023 was 42.5 million USD, representing 18% year-over-year growth.\\n\\nAdditionally, the same section states that Adjusted EBITDA was 6.8 million USD.\\n\\nTherefore, the answer to the question is:\\n\\nTotal revenue in Fiscal Year 2023 was 42.5 million USD, and Adjusted EBITDA was 6.8 million USD.', model_used='llama3.2:3b', latency_ms=119236.22)",
+      "latency_ms": 119270.49,
+      "metrics": {
+        "answerable": true,
+        "abstained": false,
+        "correct_abstention": null,
+        "fact_coverage": 1.0,
+        "token_f1": 0.3188,
+        "faithfulness": 0.55
+      }
+    },
+    {
+      "question_id": "Q-025",
+      "category": "Financial and annual reports",
+      "status": "OK",
+      "answer": "LLMGenerationResult(answer='According to [Source 2], FY2023 Research & Development expenditure totaled 9.2 million USD (21.6% of revenue).\\n\\n[Source 2] DOC-012_Annual_Financial_Report_FY2024.txt | Page 2 | Chunk: b4738845-91b8-4023-9638-335fb12f1bb7_simple_0', model_used='llama3.2:3b', latency_ms=41070.11)",
+      "latency_ms": 41084.14,
+      "metrics": {
+        "answerable": true,
+        "abstained": false,
+        "correct_abstention": null,
+        "fact_coverage": 1.0,
+        "token_f1": 0.3673,
+        "faithfulness": 0.4706
+      }
+    },
+    {
+      "question_id": "Q-032",
+      "category": "Compliance and internal policies",
+      "status": "OK",
+      "answer": "LLMGenerationResult(answer='According to the Information Security & Access Control Policy (DOC-015), the encryption standards mandated for data in transit and at rest are:\\n\\n* For data in transit, all data must use TLS 1.2 or TLS 1.3 ([Source 1], Page 2, Section 15.2).\\n* For data at rest, all data must be encrypted using AES-256 ([Source 1], Page 2, Section 15.2).\\n\\nThere is no further information provided in the document regarding specific requirements for data at rest, but it is stated that document stores and vector databases must be encrypted using AES-256.', model_used='llama3.2:3b', latency_ms=120865.59)",
+      "latency_ms": 120893.67,
+      "metrics": {
+        "answerable": true,
+        "abstained": false,
+        "correct_abstention": null,
+        "fact_coverage": 1.0,
+        "token_f1": 0.3191,
+        "faithfulness": 0.549
+      }
+    },
+    {
+      "question_id": "Q-033",
+      "category": "Compliance and internal policies",
+      "status": "OK",
+      "answer": "LLMGenerationResult(answer='According to the retrieved document context, security and audit logs must be retained in immutable storage for 7 years. This information is stated in Section 16.1 of the SOC2 & GDPR Data Retention Standard document [Source 1].', model_used='llama3.2:3b', latency_ms=104520.18)",
+      "latency_ms": 104590.77,
+      "metrics": {
+        "answerable": true,
+        "abstained": false,
+        "correct_abstention": null,
+        "fact_coverage": 1.0,
+        "token_f1": 0.4286,
+        "faithfulness": 0.5455
+      }
+    },
+    {
+      "question_id": "Q-039",
+      "category": "Multi-document reasoning",
+      "status": "OK",
+      "answer": "LLMGenerationResult(answer='According to the retrieved document context, the primary caregiver paid parental leave entitlement changed between the 2024 policy (v1.0) and the 2026 policy (v2.0).\\n\\nIn the 2024 policy (v1.0), primary caregivers received 12 weeks of paid parental leave (Source 2, Page 1, Section 1.1).\\n\\nIn contrast, the 2026 policy (v2.0) provides 18 weeks of 100% paid parental leave for primary caregivers (Source 1, Page 1, Section 2.1).\\n\\nTherefore, primary caregiver paid parental leave increased from 12 weeks to 18 weeks between the 2024 policy (v1.0) and the 2026 policy (v2.0).', model_used='llama3.2:3b', latency_ms=121966.14)",
+      "latency_ms": 122038.02,
+      "metrics": {
+        "answerable": true,
+        "abstained": false,
+        "correct_abstention": null,
+        "fact_coverage": 1.0,
+        "token_f1": 0.3019,
+        "faithfulness": 0.5
+      }
+    },
+    {
+      "question_id": "Q-040",
+      "category": "Multi-document reasoning",
+      "status": "BLOCKED",
+      "error": "Ollama request timed out after 120s for model 'llama3.2:3b'.",
+      "answer": "",
+      "latency_ms": 124295.36,
+      "metrics": null
+    },
+    {
+      "question_id": "Q-045",
+      "category": "Unanswerable questions",
+      "status": "OK",
+      "answer": "LLMGenerationResult(answer=\"I could not find sufficient evidence in the available documents to answer this question. The retrieved documents do not contain information about the company's stock ticker symbol or current NASDAQ share price.\", model_used='llama3.2:3b', latency_ms=71927.05)",
+      "latency_ms": 71978.2,
+      "metrics": {
+        "answerable": false,
+        "abstained": true,
+        "correct_abstention": true,
+        "fact_coverage": null,
+        "token_f1": null,
+        "faithfulness": 0.0968
+      }
+    },
+    {
+      "question_id": "Q-046",
+      "category": "Unanswerable questions",
+      "status": "OK",
+      "answer": "LLMGenerationResult(answer=\"I could not find sufficient evidence in the available documents to answer this question. The retrieved documents do not contain information about the CEO's personal home address or annual bonus percentage.\", model_used='llama3.2:3b', latency_ms=79264.49)",
+      "latency_ms": 79295.75,
+      "metrics": {
+        "answerable": false,
+        "abstained": true,
+        "correct_abstention": true,
+        "fact_coverage": null,
+        "token_f1": null,
+        "faithfulness": 0.0968
+      }
+    }
+  ]
+}

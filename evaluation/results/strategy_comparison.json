@@ -1,0 +1,144 @@
+{
+  "generated_at": "2026-12-07T03:12:25.788489+00:00",
+  "mode": "real_embeddings_and_crossencoder",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "top_k": 4,
+  "dataset": {
+    "valid": true,
+    "documents": 18,
+    "questions": 50,
+    "categories": {
+      "HR and parental leave policies": 8,
+      "Employee benefits and leave": 7,
+      "Client contracts and SLAs": 8,
+      "Financial and annual reports": 8,
+      "Compliance and internal policies": 7,
+      "Multi-document reasoning": 6,
+      "Unanswerable questions": 6
+    }
+  },
+  "strategies": {
+    "simple": {
+      "strategy": "simple",
+      "chunking_mode": "simple",
+      "chunk_count": 18,
+      "index_time_ms": 82993.03,
+      "answerable_count": 44,
+      "recall_at_4": 0.9773,
+      "precision_at_4": 0.2727,
+      "mrr": 0.9545,
+      "hit_rate_at_4": 1.0,
+      "ndcg_at_4": 0.9517,
+      "latency": {
+        "avg_ms": 73.12,
+        "p50_ms": 68.34,
+        "p95_ms": 103.59
+      },
+      "citation_verification_rate": 1.0,
+      "cited_doc_hit_rate": 1.0,
+      "cited_page_hit_rate": 0.0,
+      "unanswerable_gate_rate": 0.1667
+    },
+    "semantic": {
+      "strategy": "semantic",
+      "chunking_mode": "semantic",
+      "chunk_count": 82,
+      "index_time_ms": 82993.03,
+      "answerable_count": 44,
+      "recall_at_4": 0.9886,
+      "precision_at_4": 0.5568,
+      "mrr": 0.9773,
+      "hit_rate_at_4": 1.0,
+      "ndcg_at_4": 0.9726,
+      "latency": {
+        "avg_ms": 65.44,
+        "p50_ms": 61.49,
+        "p95_ms": 96.18
+      },
+      "citation_verification_rate": 1.0,
+      "cited_doc_hit_rate": 1.0,
+      "cited_page_hit_rate": 0.0,
+      "unanswerable_gate_rate": 0.0
+    },
+    "hybrid": {
+      "strategy": "hybrid",
+      "chunking_mode": "semantic",
+      "chunk_count": 82,
+      "index_time_ms": 82993.03,
+      "answerable_count": 44,
+      "recall_at_4": 0.9886,
+      "precision_at_4": 0.2784,
+      "mrr": 0.9773,
+      "hit_rate_at_4": 1.0,
+      "ndcg_at_4": 0.9708,
+      "latency": {
+        "avg_ms": 67.44,
+        "p50_ms": 67.33,
+        "p95_ms": 78.16
+      },
+      "citation_verification_rate": 1.0,
+      "cited_doc_hit_rate": 1.0,
+      "cited_page_hit_rate": 0.0,
+      "unanswerable_gate_rate": 0.0
+    },
+    "hybrid_rerank": {
+      "strategy": "hybrid_rerank",
+      "chunking_mode": "semantic",
+      "chunk_count": 82,
+      "index_time_ms": 82993.03,
+      "answerable_count": 44,
+      "recall_at_4": 0.9886,
+      "precision_at_4": 0.2784,
+      "mrr": 1.0,
+      "hit_rate_at_4": 1.0,
+      "ndcg_at_4": 0.9876,
+      "latency": {
+        "avg_ms": 3713.44,
+        "p50_ms": 3312.41,
+        "p95_ms": 5198.69
+      },
+      "citation_verification_rate": 1.0,
+      "cited_doc_hit_rate": 1.0,
+      "cited_page_hit_rate": 0.0,
+      "unanswerable_gate_rate": 0.0
+    }
+  },
+  "unanswerable_evaluation": {
+    "simple": {
+      "total_unanswerable": 6,
+      "gated_insufficient_count": 1,
+      "unanswerable_gate_rate": 0.1667,
+      "avg_confidence": 0.3878
+    },
+    "semantic": {
+      "total_unanswerable": 6,
+      "gated_insufficient_count": 0,
+      "unanswerable_gate_rate": 0.0,
+      "avg_confidence": 0.4499
+    },
+    "hybrid": {
+      "total_unanswerable": 6,
+      "gated_insufficient_count": 0,
+      "unanswerable_gate_rate": 0.0,
+      "avg_confidence": 0.0161
+    },
+    "hybrid_rerank": {
+      "total_unanswerable": 6,
+      "gated_insufficient_count": 0,
+      "unanswerable_gate_rate": 0.0,
+      "avg_confidence": -6.4402
+    }
+  },
+  "ollama_evaluation": {
+    "status": "PARTIAL",
+    "model": "llama3.2:3b",
+    "evaluated_count": 14,
+    "succeeded_count": 10,
+    "avg_fact_coverage": 1.0,
+    "avg_token_f1": 0.3896,
+    "avg_faithfulness": 0.5593,
+    "unanswerable_abstention_rate": 1.0,
+    "avg_latency_ms": 90489.38
+  }
+}

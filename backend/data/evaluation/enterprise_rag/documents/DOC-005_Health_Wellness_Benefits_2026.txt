@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-005
+Title: Employee Health & Wellness Benefits Guide 2026
+Category: Employee benefits
+Version: 2026.1
+Effective Date: 2026-01-01
+============================================================
+
+[Page 1]
+Section 5.1 – Medical, Dental, and Vision Coverage
+The company covers 90% of medical insurance premiums for employees and 75% for eligible dependents on the PPO Gold Plan. Annual dental maximum benefit is 2,500 USD per person, and vision coverage includes 250 USD annual frame/lens allowance.
+
+[Page 2]
+Section 5.2 – Retirement 401(k) Match and Wellness Allowance
+The company matches 100% of employee 401(k) contributions up to 5% of base salary with immediate vesting. Every employee receives a 1,200 USD annual wellness reimbursement for gym memberships, mental health apps, or fitness equipment.

@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-003
+Title: Employee Handbook 2026
+Category: HR policies
+Version: 4.2
+Effective Date: 2026-01-15
+============================================================
+
+[Page 1]
+Section 3.1 – Standard Working Hours and Probation
+Standard core working hours are 9:30 AM to 5:30 PM local time, Monday through Friday (40 hours/week). New hires undergo a 90-day probationary review period with a formal check-in at day 45 and day 90.
+
+[Page 2]
+Section 3.2 – Bereavement and Jury Duty Leave
+Employees receive up to 5 days of paid bereavement leave for immediate family members and 2 days for extended family. Paid jury duty leave is granted for up to 15 business days per calendar year with court summons verification.

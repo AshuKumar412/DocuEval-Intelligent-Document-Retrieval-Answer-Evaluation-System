@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-009
+Title: NorthStar Health Enterprise SLA
+Category: Service-level agreements
+Version: 2.0
+Effective Date: 2026-01-10
+============================================================
+
+[Page 1]
+Section 9.1 – High-Availability Healthcare SLA
+NorthStar Health operates under Enterprise Tier-0 with a 99.99% monthly uptime guarantee and signed HIPAA Business Associate Agreement (BAA). Recovery Time Objective (RTO) is 1 hour and Recovery Point Objective (RPO) is 15 minutes.
+
+[Page 2]
+Section 9.2 – P1 Escalation and Credits
+P1 incidents for NorthStar Health require a 10-minute initial response and hourly executive updates. Any month below 99.99% triggers a 15% service credit, and below 99.90% triggers a 35% service credit.

@@ -116,6 +116,8 @@ export const evaluationService = {
   getRun: (runId) => api.get(`/evaluation/runs/${runId}`).then((r) => r.data),
   getRunResults: (runId) =>
     api.get(`/evaluation/runs/${runId}/results`).then((r) => r.data),
+  getEnterpriseSummary: () =>
+    api.get('/evaluation/enterprise-summary').then((r) => r.data),
 };
 
 export const benchmarkService = {

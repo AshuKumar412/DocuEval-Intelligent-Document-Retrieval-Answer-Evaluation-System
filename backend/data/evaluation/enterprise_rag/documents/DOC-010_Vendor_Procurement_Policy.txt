@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-010
+Title: Vendor Procurement & Contract Review Policy
+Category: Client contracts
+Version: 1.1
+Effective Date: 2025-11-01
+============================================================
+
+[Page 1]
+Section 10.1 – Procurement Approval Thresholds
+Purchases up to 5,000 USD require Manager approval; 5,001 to 25,000 USD require Director approval; and contracts exceeding 25,000 USD require VP Finance, Legal, and InfoSec sign-off.
+
+[Page 2]
+Section 10.2 – Competitive Bidding and Vendor Audits
+Any annual vendor contract above 50,000 USD requires at least three competitive RFP bids and an annual SOC2 Type II review.

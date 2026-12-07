@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-011
+Title: Annual Financial Report FY2023
+Category: Financial reports
+Version: Final
+Effective Date: 2024-02-15
+============================================================
+
+[Page 1]
+Section 11.1 – FY2023 Revenue and Profitability
+For Fiscal Year 2023 (ended December 31, 2023), total annual revenue was 42.5 million USD, representing 18% year-over-year growth. Gross margin was 71.0%, and Adjusted EBITDA was 6.8 million USD.
+
+[Page 2]
+Section 11.2 – FY2023 R&D and Workforce
+FY2023 Research & Development expenditure totaled 9.2 million USD (21.6% of revenue), with year-end headcount of 215 full-time employees.

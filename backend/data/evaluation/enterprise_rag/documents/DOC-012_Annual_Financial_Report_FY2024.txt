@@ -1,0 +1,15 @@
+SYNTHETIC ENTERPRISE BENCHMARK DATA – NOT REAL COMPANY DOCUMENTS
+Document ID: DOC-012
+Title: Annual Financial Report FY2024
+Category: Financial reports
+Version: Final
+Effective Date: 2025-02-20
+============================================================
+
+[Page 1]
+Section 12.1 – FY2024 Revenue and ARR
+For Fiscal Year 2024, total annual revenue reached 54.0 million USD (27% YoY growth), driven by Enterprise ARR of 46.2 million USD. Gross margin improved to 74.2%, and Adjusted EBITDA rose to 10.5 million USD.
+
+[Page 2]
+Section 12.2 – FY2024 Cash Position and Headcount
+Year-end cash and cash equivalents stood at 28.4 million USD with zero long-term debt. Year-end headcount was 260 full-time employees.

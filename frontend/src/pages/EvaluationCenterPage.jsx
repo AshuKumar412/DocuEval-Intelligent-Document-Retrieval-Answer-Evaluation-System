@@ -17,15 +17,18 @@ export default function EvaluationCenterPage() {
   const [activeRun, setActiveRun] = useState(null);
   const [results, setResults] = useState([]);
   const [failedOnly, setFailedOnly] = useState(false);
+  const [enterpriseSummary, setEnterpriseSummary] = useState(null);
 
   const loadData = async () => {
     try {
-      const [ds, r] = await Promise.all([
+      const [ds, r, ent] = await Promise.all([
         evaluationService.listDatasets(),
         evaluationService.listRuns(),
+        evaluationService.getEnterpriseSummary().catch(() => null),
       ]);
       setDatasets(ds || []);
       setRuns(r || []);
+      setEnterpriseSummary(ent);
       if (ds?.length && !selectedDataset) setSelectedDataset(ds[0].id);
       if (r?.length && !activeRun) selectRun(r[0]);
     } catch (err) {
@@ -296,6 +299,49 @@ export default function EvaluationCenterPage() {
                 </button>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Enterprise 50-Question Benchmark Summary */}
+      {enterpriseSummary?.available && (
+        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-semibold text-base">Enterprise Benchmark Overview</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                {enterpriseSummary.dataset?.documents ?? 18} enterprise documents ·{' '}
+                {enterpriseSummary.dataset?.questions ?? 50} verified questions · Top-{enterpriseSummary.top_k ?? 4} search modes
+              </p>
+            </div>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="text-xs uppercase text-slate-500 bg-slate-50 dark:bg-slate-950">
+                <tr>
+                  <th className="px-4 py-3">Search Mode</th>
+                  <th className="px-4 py-3">Recall@4</th>
+                  <th className="px-4 py-3">Precision@4</th>
+                  <th className="px-4 py-3">MRR</th>
+                  <th className="px-4 py-3">NDCG@4</th>
+                  <th className="px-4 py-3">Citation Verification</th>
+                  <th className="px-4 py-3">Avg Speed</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {Object.values(enterpriseSummary.strategies || {}).map((s) => (
+                  <tr key={s.strategy}>
+                    <td className="px-4 py-3 font-medium">{formatSearchMode(s.strategy)}</td>
+                    <td className="px-4 py-3">{s.recall_at_4}</td>
+                    <td className="px-4 py-3">{s.precision_at_4}</td>
+                    <td className="px-4 py-3">{s.mrr}</td>
+                    <td className="px-4 py-3">{s.ndcg_at_4}</td>
+                    <td className="px-4 py-3">{s.citation_verification_rate}</td>
+                    <td className="px-4 py-3">{s.latency?.avg_ms ?? '—'} ms</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       )}
